@@ -10,24 +10,24 @@ Four astronauts are trapped aboard a damaged spaceship. Each starts with one oxy
 
 ## Rules
 
-1. Four players, each starting with **one oxygen tank**, **one Shield** and four other safe cards. Alien Attacks are never dealt; they all start in the draw pile.
+1. Four players, each starting with **one oxygen tank**, **one Shield** and four other safe cards. Leaks and Alien Attacks are never dealt; they all start hidden in the draw pile.
 2. On your turn, play as many action cards as you like, or none.
 3. Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).
-4. Draw an Oxygen Leak and you lose a tank unless you block it with a Shield. The used Shield goes to the discard pile and the Leak goes back into the draw pile at a random spot.
-5. Lose your last tank and you're out. The Leak that knocked you out leaves the game.
-6. There is always **one fewer Leak and one fewer Alien Attack than astronauts left**: 3 of each with 4 players, 2 with 3, 1 with 2. When someone is knocked out, one Alien Attack leaves the game (from the draw pile first, then the discard pile; if all are in hands, the next one played is removed after it resolves). If someone is knocked out by an attack, a Leak is removed from the draw pile too.
+4. Draw an **Oxygen Leak or Alien Attack** and it hits you at once. If you hold a Shield it's used straight away (it goes to the discard pile). With no Shield you lose a tank.
+5. If you survive, the Leak or Alien Attack goes back into the draw pile at a random spot. Lose your last tank and you're out; the card that knocked you out leaves the game.
+6. There is always **one fewer Leak and one fewer Alien Attack in the draw pile than astronauts left**: 3 of each with 4 players, 2 with 3, 1 with 2. When someone is knocked out, extras are removed from the draw pile.
 7. The last player remaining wins.
 
-On your last tank a Shield is played for you automatically; with spare tanks you're asked. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one.
+Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one.
 
 ## The deck (68 cards)
 
 | Card | Qty | Effect |
 |---|---|---|
 | Oxygen Leak | 3 | Lose 1 oxygen tank (when drawn). Always one fewer than players left. |
-| Shield | 7 | One in each starting hand, three in the draw pile. Blocks a Leak or an attack. |
+| Shield | 7 | One in each starting hand, three in the draw pile. Used automatically against a Leak or Alien Attack. |
 | Oxygen Tank | 3 | Gain 1 oxygen tank (max 3). |
-| Alien Attack | 3 | Choose someone to lose 1 oxygen tank. Never dealt: all three start shuffled into the draw pile. Always one fewer than players left. |
+| Alien Attack | 3 | Lose 1 oxygen tank (when drawn). Works like a Leak and goes back into the draw pile if you survive. Always one fewer than players left. |
 | Radar | 4 | Look at the next 3 cards. |
 | Shuffle | 4 | Shuffle the draw pile. |
 | Space Thief | 4 | Steal a random card from another player. |
