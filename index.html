@@ -186,6 +186,7 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
  .steps,.rv{grid-template-columns:minmax(0,1fr)}
  .gl>div{grid-template-columns:90px minmax(0,1fr)}.gl .card{width:90px;min-height:124px;padding:9px}.gl .card .cn{font-size:13px}
 }
+@media(max-height:740px){.piles{display:none}#stage{grid-template-columns:minmax(0,1fr);padding-bottom:16px}}
 @media(max-height:620px){body{overflow:auto}#app{height:auto}}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -245,9 +246,9 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
   <h3>Block with a Shield</h3>
   <figure><img src="img/shield.jpg" alt="A prompt asking whether to play a Shield or lose a tank" loading="lazy"><figcaption>Whenever you would lose a tank and hold a <b>Shield</b>, the game asks if you want to use it. Shields are never played on your own turn.</figcaption></figure>
   <h3>Attack a rival</h3>
-  <figure><img src="img/target.jpg" alt="An Alien Attack card selected, with the rival panels glowing yellow to be picked" loading="lazy"><figcaption>Before you draw, tap <b>Alien Attack</b> or <b>Space Thief</b>, then tap the glowing rival you want to target. Tap Cancel to change your mind. You can keep playing cards until you draw.</figcaption></figure>
+  <figure><img src="img/target.jpg" alt="An Alien Invasion card selected, with the rival panels glowing yellow to be picked" loading="lazy"><figcaption>Before you draw, tap <b>Alien Attack</b>, <b>Space Thief</b> or <b>Alien Invasion</b>, then tap the glowing rival you want to target. Tap Cancel to change your mind. You can keep playing cards until you draw.</figcaption></figure>
   <h3>Follow your rivals</h3>
-  <figure><img src="img/rivals.jpg" alt="A rival's turn: their panel glows and the middle panel shows the card they played" loading="lazy"><figcaption>The astronaut whose turn it is glows. Each panel keeps their <b>last move</b>, a rival who was just hit glows red, and floating +1 / −1 markers show oxygen changing. Open <b>Log</b> for the full history.</figcaption></figure>
+  <figure><img src="img/rivals.jpg" alt="Kade's turn: their panel glows, Mara is marked as targeted and the middle panel shows the Alien Invasion card" loading="lazy"><figcaption>The astronaut whose turn it is glows. Each panel keeps their <b>last move</b>, a rival who was just hit glows red, and floating +1 / −1 markers show oxygen changing. Open <b>Log</b> for the full history.</figcaption></figure>
   <h3>Card glossary</h3>
   <div class="gl" id="gloss"></div>
   <h3>Your rivals</h3>
