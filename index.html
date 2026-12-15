@@ -285,7 +285,7 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
   <div class="rv" id="rivals"></div>
   <h3>The rules in full</h3>
   <ol>
-   <li>Four players, each starting with one oxygen tank, one Shield and four other safe cards.</li>
+   <li>Four players, each starting with one oxygen tank, one Shield and four other safe cards. Alien Attacks are never dealt: they're all hidden in the draw pile.</li>
    <li>On your turn, play as many action cards as you like, or none.</li>
    <li>Collectible cards do nothing alone. Play a matching pair to take a random card from a rival, or a trio to take one of their oxygen tanks.</li>
    <li>Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).</li>
@@ -294,7 +294,7 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
    <li>Lose all your oxygen tanks and you're out.</li>
    <li>The last player remaining wins!</li>
   </ol>
-  <p>There is always one fewer Oxygen Leak in the draw pile than astronauts still breathing: three Leaks with four players, two once someone is out. Used Shields go to the discard pile. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one. There are 73 cards: 3 Oxygen Leaks, 7 Shields (one dealt to each astronaut, three in the draw pile) and 63 others.</p>
+  <p>There is always one fewer Oxygen Leak in the draw pile than astronauts still breathing: three Leaks with four players, two once someone is out. Used Shields go to the discard pile. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one. There are 69 cards: 3 Oxygen Leaks, 7 Shields (one dealt to each astronaut, three in the draw pile) and 59 others.</p>
  </div>
 </div></div>
 
@@ -319,7 +319,7 @@ const C={
  leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:3,c:'#ff4d5e',when:'Happens when drawn',tip:'There is always one fewer Leak in the draw pile than astronauts still breathing. Block it with a Shield and the Leak goes back into the draw pile at a random spot. If it knocks someone out, it leaves the game.'},
  tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:3,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
  shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:7,c:'#3b82f6',when:'Automatic',tip:'Everyone starts with one; three more are hidden in the draw pile. Blocks a Leak or an Alien Attack, then goes to the discard pile. It’s played for you when you’re down to your last tank.'},
- alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:4,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
+ alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:4,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Never in a starting hand: all four are hidden in the draw pile. Tap the card, then tap a rival. They can block it with a Shield.'},
  radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:4,c:'#8b5cf6',when:'Your turn',tip:'Shows the next three cards; the left one is drawn next. Play it before you draw, then Shuffle if trouble is on top.'},
  shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:4,c:'#14b8a6',when:'Your turn',tip:'Best after Radar shows a Leak coming up.'},
  thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:4,c:'#f97316',when:'Your turn, pick a rival',tip:'Rivals with big hands are more likely to be holding Shields.'},
@@ -429,10 +429,12 @@ function newGame(){
  if(pendNext){pendNext.j(ABORT);pendNext=null}
  closeDlg();setPaused(false);
  G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:6,combo:0,ev:null,hl:null};
- const safe=[];for(const k in C)if(C[k].k!=='threat'&&k!=='shield')for(let i=0;i<C[k].q;i++)safe.push(k);
+ const DECK_ONLY=['shield','alien'];
+ const safe=[];for(const k in C)if(C[k].k!=='threat'&&!DECK_ONLY.includes(k))for(let i=0;i<C[k].q;i++)safe.push(k);
  shuffle(safe);
  G.players=PROF.map((p,id)=>({...p,id,o2:1,hand:[card('shield'),...safe.splice(0,4).map(card)],out:0,place:0,know:{},last:{txt:'Waiting',k:0}}));
  G.deck=safe.map(card);
+ for(let i=0;i<C.alien.q;i++)G.deck.push(card('alien'));
  for(let i=0;i<C.shield.q-PROF.length;i++)G.deck.push(card('shield'));
  for(let i=0;i<PROF.length-1;i++)G.deck.push(card('leak'));
  shuffle(G.deck);
