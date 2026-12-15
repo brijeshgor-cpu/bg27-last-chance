@@ -20,11 +20,11 @@ Four astronauts are trapped aboard a damaged spaceship. Each astronaut starts wi
 
 Shield cards are played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one.
 
-## The deck (66 cards)
+## The deck (90 cards)
 
 | Card | Qty | Effect |
 |---|---|---|
-| Oxygen Leak | 8 | Lose 1 oxygen tank (when drawn). |
+| Oxygen Leak | 10 | Lose 1 oxygen tank (when drawn). |
 | Asteroid | 4 | Everyone loses 1 oxygen tank, including you (when drawn). |
 | Shield | 10 | Block an oxygen leak or attack (asked automatically). |
 | Oxygen Tank | 6 | Gain 1 oxygen tank (max 3). |
@@ -37,6 +37,16 @@ Shield cards are played immediately to prevent losing an oxygen tank. Players ca
 | Space Magnet | 3 | Take a random action card or Shield from the discard pile. |
 | Alien Invasion | 3 | Choose someone to draw two cards now. Your turn ends without drawing. |
 | Gravity | 3 | Swap the top and bottom cards of the draw pile. |
+| Space collectibles | 24 | Moon Rock, Comet, Satellite, Space Cat, Ringed Planet, Nebula (4 of each). No action alone: see below. |
+
+### Pairs and trios
+
+The six collectible designs do nothing on their own. On your turn, before you draw:
+
+- **Pair** (two of the same design): pick a rival; they give you a random card.
+- **Trio** (three of the same design): pick a rival; you take one of their oxygen tanks. A Shield can't block it. If you're already at three tanks, they still lose one.
+
+Matching cards group together in your hand and show a **Pair** or **Trio** badge.
 
 ## AI opponents
 

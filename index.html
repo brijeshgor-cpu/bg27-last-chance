@@ -107,6 +107,18 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
 #hand .card:hover:not(.np){transform:translateY(-8px) rotate(-1deg)}
 .card.sel{transform:translateY(-10px);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--cc),0 18px 34px -8px var(--cc)}
 .card.dim{opacity:.5}.card.np{cursor:default}
+.card.set{background:radial-gradient(circle at 80% 12%,#ffffff26 0 1px,transparent 2px),radial-gradient(circle at 18% 70%,#ffffff33 0 1px,transparent 2px),radial-gradient(circle at 62% 86%,#ffffff26 0 1px,transparent 2px),radial-gradient(120% 90% at 50% 30%,color-mix(in srgb,var(--cc) 30%,#1a1d3d),#0b0c1c);color:#fff;box-shadow:0 10px 22px -12px var(--cc),inset 0 0 0 2px color-mix(in srgb,var(--cc) 70%,transparent);align-items:center;text-align:center}
+.card.set::after{display:none}
+.card.set.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--cc),0 18px 34px -8px var(--cc)}
+.card.set .art{flex:1;display:grid;place-items:center;width:100%;min-height:0}
+.card.set .art svg{width:78%;max-width:84px;height:auto;stroke:none}
+.card.set .cn{margin-top:4px}
+.card.set .cd{font-size:12px;opacity:.75}
+.card.set .why{left:8px;right:auto}
+.card .why.ok{background:var(--cc);color:#0b0c1c}
+.gl .sets{grid-template-columns:minmax(0,1fr)}
+.gl .sets .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.gl .sets .row .card{width:96px;min-height:132px;padding:8px}.gl .sets .row .card .cn{font-size:12px}
 .card .why{position:absolute;right:8px;top:8px;font-size:13px;font-weight:700;background:#0006;color:#fff;padding:0 8px;border-radius:99px;z-index:1}
 
 .sheet{position:fixed;inset:0;z-index:20;background:var(--sky),var(--bg);overflow:auto;display:none}
@@ -263,6 +275,8 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
   <figure><img src="img/shield.jpg" alt="A prompt asking whether to play a Shield or lose a tank" loading="lazy"><figcaption>Whenever you would lose a tank and hold a <b>Shield</b>, the game asks if you want to use it. Shields are never played on your own turn.</figcaption></figure>
   <h3>Attack a rival</h3>
   <figure><img src="img/target.jpg" alt="An Alien Invasion card selected, with the rival panels glowing yellow to be picked" loading="lazy"><figcaption>Before you draw, tap <b>Alien Attack</b>, <b>Space Thief</b> or <b>Alien Invasion</b>, then tap the glowing rival you want to target. Tap Cancel to change your mind. You can keep playing cards until you draw.</figcaption></figure>
+  <h3>Collect pairs and trios</h3>
+  <figure><img src="img/sets.jpg" alt="A hand holding two Space Cat cards with Pair badges, selected to play on a rival" loading="lazy"><figcaption>Moon Rock, Comet, Satellite, Space Cat, Ringed Planet and Nebula do nothing alone. Two of the same design make a <b>Pair</b>: tap one, then a rival, and they give you a random card. Three make a <b>Trio</b>: take one of their oxygen tanks.</figcaption></figure>
   <h3>Follow your rivals</h3>
   <figure><img src="img/rivals.jpg" alt="Kade's turn: their panel glows, Mara is marked as targeted and the middle panel shows the Alien Invasion card" loading="lazy"><figcaption>The astronaut whose turn it is glows. Each panel keeps their <b>last move</b>, a rival who was just hit glows red, and floating +1 / −1 markers show oxygen changing. Open <b>Log</b> for the full history.</figcaption></figure>
   <h3>Card glossary</h3>
@@ -273,13 +287,14 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
   <ol>
    <li>Four players, each starting with three oxygen tanks and five safe cards.</li>
    <li>On your turn, play as many action cards as you like, or none.</li>
+   <li>Collectible cards do nothing alone. Play a matching pair to take a random card from a rival, or a trio to take one of their oxygen tanks.</li>
    <li>Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).</li>
    <li>If you draw an Oxygen Leak or Asteroid, it happens immediately.</li>
    <li>Play passes to the next player.</li>
    <li>Lose all your oxygen tanks and you're out.</li>
    <li>The last player remaining wins!</li>
   </ol>
-  <p>Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one. The deck has 66 cards.</p>
+  <p>Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one. The deck has 90 cards.</p>
  </div>
 </div></div>
 
@@ -301,7 +316,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('bg27s')||'{}'))}catch(e){}
 const MUL={slow:1.6,normal:1,fast:.5};
 let SPEED=AUTO?0:1;
 const C={
- leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:8,c:'#ff4d5e',when:'Happens when drawn',tip:'You can’t avoid drawing it, so keep a Shield in hand to survive it.'},
+ leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:10,c:'#ff4d5e',when:'Happens when drawn',tip:'You can’t avoid drawing it, so keep a Shield in hand to survive it.'},
  tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:6,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
  shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:10,c:'#3b82f6',when:'Automatic prompt',tip:'Blocks a Leak, Asteroid or Alien Attack. You’re asked whether to use it when you would lose a tank.'},
  alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
@@ -314,6 +329,22 @@ const C={
  magnet:{n:'Space Magnet',k:'act',d:'Take a random card from the discard pile.',q:3,c:'#84cc16',fg:'#1a2e05',when:'Your turn',tip:'Pulls a random action card or Shield back into your hand. Threats in the discard pile are never picked.'},
  invasion:{n:'Alien Invasion',k:'act',t:1,d:'Choose someone to draw two cards. Your turn ends.',q:3,c:'#c026d3',when:'Your turn, pick a rival, ends it',tip:'Your target draws two cards straight away and any threats hit them. You don\u2019t draw.'},
  gravity:{n:'Gravity',k:'act',d:'Swap the top and bottom cards of the draw pile.',q:3,c:'#475569',when:'Your turn',tip:'Sends the next card to the bottom. Best when Radar shows a threat on top.'},
+ moon:{n:'Moon Rock',k:'set',d:'Pair: take a card. Trio: take a tank.',q:4,c:'#cbd5e1',when:'Pairs and trios, your turn',tip:'Does nothing alone. Play two matching cards to make a rival give you a random card, or three to take one of their oxygen tanks.'},
+ comet:{n:'Comet',k:'set',d:'Pair: take a card. Trio: take a tank.',q:4,c:'#38bdf8',when:'Pairs and trios, your turn',tip:'Does nothing alone. Play two matching cards to make a rival give you a random card, or three to take one of their oxygen tanks.'},
+ sat:{n:'Satellite',k:'set',d:'Pair: take a card. Trio: take a tank.',q:4,c:'#fbbf24',when:'Pairs and trios, your turn',tip:'Does nothing alone. Play two matching cards to make a rival give you a random card, or three to take one of their oxygen tanks.'},
+ cat:{n:'Space Cat',k:'set',d:'Pair: take a card. Trio: take a tank.',q:4,c:'#fb923c',when:'Pairs and trios, your turn',tip:'Does nothing alone. Play two matching cards to make a rival give you a random card, or three to take one of their oxygen tanks.'},
+ planet:{n:'Ringed Planet',k:'set',d:'Pair: take a card. Trio: take a tank.',q:4,c:'#f472b6',when:'Pairs and trios, your turn',tip:'Does nothing alone. Play two matching cards to make a rival give you a random card, or three to take one of their oxygen tanks.'},
+ nebula:{n:'Nebula',k:'set',d:'Pair: take a card. Trio: take a tank.',q:4,c:'#a78bfa',when:'Pairs and trios, your turn',tip:'Does nothing alone. Play two matching cards to make a rival give you a random card, or three to take one of their oxygen tanks.'},
+};
+const SETS=Object.keys(C).filter(k=>C[k].k==='set');
+const plural=n=>n.endsWith('s')?n:n+'s';
+const A={
+ moon:'<circle cx="32" cy="32" r="22" fill="#cbd5e1"/><path d="M32 10a22 22 0 0 1 0 44a16 22 0 0 0 0-44z" fill="#94a3b8"/><circle cx="24" cy="25" r="5" fill="#94a3b8"/><circle cx="37" cy="40" r="6.5" fill="#94a3b8"/><circle cx="23" cy="41" r="3" fill="#94a3b8"/><circle cx="40" cy="22" r="2.5" fill="#94a3b8"/><circle cx="24" cy="24" r="3" fill="#e2e8f0"/>',
+ comet:'<path d="M6 58L38 18l8 8z" fill="#38bdf8" opacity=".25"/><path d="M12 54l28-34 4 4z" fill="#7dd3fc" opacity=".5"/><path d="M20 48l21-27 2 2z" fill="#e0f2fe" opacity=".8"/><circle cx="44" cy="20" r="11" fill="#38bdf8"/><circle cx="44" cy="20" r="6.5" fill="#e0f2fe"/>',
+ sat:'<g transform="rotate(-30 32 32)"><rect x="4" y="25" width="17" height="14" rx="2" fill="#fbbf24"/><rect x="43" y="25" width="17" height="14" rx="2" fill="#fbbf24"/><path d="M12.5 25v14M51.5 25v14M4 32h17M43 32h17" stroke="#92400e" stroke-width="1.6"/><path d="M21 32h22" stroke="#e2e8f0" stroke-width="3"/><rect x="25" y="22" width="14" height="20" rx="4" fill="#e2e8f0"/><rect x="28" y="26" width="8" height="5" rx="2" fill="#38bdf8"/></g><path d="M32 18a8 8 0 0 1 8-8" stroke="#e2e8f0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="41" cy="9" r="2.5" fill="#fbbf24"/>',
+ cat:'<circle cx="32" cy="34" r="24" fill="#7dd3fc" opacity=".22"/><circle cx="32" cy="34" r="24" fill="none" stroke="#e2e8f0" stroke-width="3"/><path d="M17 28l2-13 9 8M47 28l-2-13-9 8" fill="#fb923c"/><ellipse cx="32" cy="35" rx="16" ry="14" fill="#fb923c"/><circle cx="26" cy="33" r="3" fill="#1c1917"/><circle cx="38" cy="33" r="3" fill="#1c1917"/><circle cx="27" cy="32" r="1" fill="#fff"/><circle cx="39" cy="32" r="1" fill="#fff"/><path d="M30 39l2 2 2-2" stroke="#1c1917" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 18a20 20 0 0 1 10-6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>',
+ planet:'<path d="M6 40c-4-6 16-15 26-18s29-8 30-2" stroke="#fde68a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="32" cy="32" r="17" fill="#f472b6"/><path d="M18 26c8 2 20 2 29-2M16 35c9 2 23 1 32-3" stroke="#fbcfe8" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M58 24c4 6-16 15-26 18S3 50 2 44" stroke="#fde68a" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ nebula:'<circle cx="26" cy="28" r="17" fill="#a78bfa" opacity=".55"/><circle cx="40" cy="36" r="15" fill="#f472b6" opacity=".5"/><circle cx="30" cy="42" r="11" fill="#38bdf8" opacity=".45"/><circle cx="34" cy="32" r="7" fill="#fff" opacity=".5"/><path d="M48 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM14 46l1.4 3.6 3.6 1.4-3.6 1.4L14 56l-1.4-3.6L9 51l3.6-1.4z" fill="#fff"/><circle cx="20" cy="18" r="1.5" fill="#fff"/><circle cx="46" cy="48" r="1.5" fill="#fff"/>',
 };
 const I={
  leak:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>',
@@ -399,7 +430,7 @@ function newGame(){
  if(pendTurn){pendTurn.j(ABORT);pendTurn=null}
  if(pendNext){pendNext.j(ABORT);pendNext=null}
  closeDlg();setPaused(false);
- G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:4,ev:null,hl:null};
+ G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:5,combo:0,ev:null,hl:null};
  const safe=[];for(const k in C)if(C[k].k!=='threat')for(let i=0;i<C[k].q;i++)safe.push(k);
  shuffle(safe);
  G.players=PROF.map((p,id)=>({...p,id,o2:3,hand:safe.splice(0,5).map(card),out:0,place:0,know:{},last:{txt:'Waiting',k:0}}));
@@ -439,11 +470,11 @@ async function drawFor(p){
  }
 }
 
-async function hurt(p,cause,from){
- if(p.out||G.over)return;
+async function hurt(p,cause,from,why){
+ if(p.out||G.over)return false;
  const i=p.hand.findIndex(h=>h.t==='shield');
  if(i>=0){
-  const use=p.human?(await ask(cause+'!',`<p>${from?from.name+' sends an Alien Attack at you. ':''}Play a Shield to keep your oxygen tank? You have ${p.hand.filter(h=>h.t==='shield').length}.</p>`,['Play Shield','Lose a tank']))===0:true;
+  const use=p.human?(await ask(cause+'!',`<p>${why?why+' ':from?from.name+' sends an Alien Attack at you. ':''}Play a Shield to keep your oxygen tank? You have ${p.hand.filter(h=>h.t==='shield').length}.</p>`,['Play Shield','Lose a tank']))===0:true;
   if(use){
    const s=p.hand.splice(i,1)[0];G.disc.push(s);
    log(`${who(p)} block${vs(p,'','s')} the ${cause} with a Shield.`);
@@ -452,17 +483,18 @@ async function hurt(p,cause,from){
    floatTx(p,'Blocked','#3b82f6');
    if(!p.human)await fly(face(s),rectOf(seat(p)),discR(),{s0:.45,ms:550});
    await sleep(900);
-   return;
+   return false;
   }
  }
  p.o2--;shake(p);floatTx(p,'−1 O₂','#ff4d5e');
  log(`${who(p)} lose${vs(p,'','s')} an oxygen tank to the ${cause}.`,1);
- last(p,`Lost a tank to ${cause==='Alien Attack'&&from?from.name+'’s attack':'the '+cause}`,null,1);
+ last(p,`Lost a tank to ${from?(from.human?'your':from.name+'’s')+(cause==='Alien Attack'?' attack':' trio'):'the '+cause}`,null,1);
  G.hl=p.id;render();
  await sleep(900);
  G.hl=null;
  if(p.o2<=0)eliminate(p);
  render();
+ return true;
 }
 function eliminate(p){
  p.out=1;p.o2=0;G.disc.push(...p.hand);p.hand=[];
@@ -473,8 +505,10 @@ function eliminate(p){
  render();
 }
 
+const cnt=(p,t)=>p.hand.reduce((a,c)=>a+(c.t===t),0);
 function canPlay(p,c){
  const d=C[c.t];
+ if(d.k==='set')return cnt(p,c.t)>=2;
  if(d.k!=='act')return false;
  if(c.t==='tank'&&p.o2>=3)return false;
  return true;
@@ -494,13 +528,7 @@ async function play(p,i,tid){
  switch(c.t){
   case 'tank':p.o2=Math.min(3,p.o2+1);floatTx(p,'+1 O₂','#22c55e');log(`${who(p)} refill${vs(p,'','s')} a tank.`);break;
   case 'alien':await hurt(tg,'Alien Attack',p);break;
-  case 'thief':{
-   if(!tg.hand.length){log(`${who(tg)} ${vs(tg,'have','has')} nothing to steal.`);ev({a:p.id,txt:`${who(tg)} ${vs(tg,'have','has')} nothing to steal`});break}
-   const x=tg.hand.splice(rnd(tg.hand.length),1)[0];render();
-   await fly(p.human||tg.human?face(x):BACK,rectOf(seat(tg)),rectOf(seat(p)),{s0:.5,s1:.6});p.hand.push(x);
-   last(tg,`Lost a card to ${p.human?'you':p.name}`,'thief',1);
-   const m=p.human?`You steal ${C[x.t].n} from ${tg.name}`:tg.human?`${p.name} steals your ${C[x.t].n}`:`${p.name} steals a card from ${tg.name}`;
-   log(m+'.',tg.human);ev({a:p.id,txt:m,t:p.human||tg.human?x.t:'thief',bad:tg.human});await sleep(600);break}
+  case 'thief':await steal(p,tg,'thief');break;
   case 'radar':{
    const t3=G.deck.slice(-3).reverse();
    if(p.human)await ask('Radar: next three cards',`<p>${t3.length?'The left card is drawn next.':'The draw pile is empty.'}</p><div class="row">${t3.map(x=>face(x)).join('')}</div>`,['Got it']);
@@ -534,6 +562,43 @@ async function play(p,i,tid){
  render();
 }
 
+async function steal(p,tg,t){
+ if(!tg.hand.length){log(`${who(tg)} ${vs(tg,'have','has')} nothing to give.`);ev({a:p.id,txt:`${who(tg)} ${vs(tg,'have','has')} no cards to take`,t});return}
+ const x=tg.hand.splice(rnd(tg.hand.length),1)[0];render();
+ await fly(p.human||tg.human?face(x):BACK,rectOf(seat(tg)),rectOf(seat(p)),{s0:.5,s1:.6});p.hand.push(x);
+ last(tg,`Lost a card to ${p.human?'you':p.name}`,t,1);
+ const m=p.human?`You take ${C[x.t].n} from ${tg.name}`:tg.human?`${p.name} takes your ${C[x.t].n}`:`${p.name} takes a card from ${tg.name}`;
+ log(m+'.',tg.human);ev({a:p.id,txt:m,t:p.human||tg.human?x.t:t,bad:tg.human});await sleep(600);
+}
+async function playSet(p,t,k,tid){
+ const tg=G.players[tid],d=C[t],nm=`a ${k===3?'trio':'pair'} of ${plural(d.n)}`,on=vs(tg,'you',tg.name);
+ const ids=p.hand.filter(c=>c.t===t).slice(0,k).map(c=>c.id);
+ const srcs=ids.map(id=>rectOf(p.human?document.querySelector(`#hand [data-id="${id}"]`):seat(p)));
+ const cs=ids.map(id=>p.hand.splice(p.hand.findIndex(c=>c.id===id),1)[0]);
+ G.acts++;
+ log(`${who(p)} play${vs(p,'','s')} ${nm} on ${on}.`);
+ last(p,`Played ${nm} on ${on}`,t);
+ G.hl=tg.id;
+ ev({a:p.id,txt:`${who(p)} play${vs(p,'','s')} ${nm} on ${on}`,sub:k===3?`${who(tg)} lose${vs(tg,'','s')} an oxygen tank to ${vs(p,'you',p.name)}. Shields can’t stop a trio.`:`${who(tg)} must give ${vs(p,'you',p.name)} a random card.`,t,bad:tg.human});
+ await Promise.all(cs.map((c,j)=>fly(face(c),srcs[j],rectOf(seat(tg)),{s0:p.human?1:.45,s1:.6,ms:(p.human?650:900)+j*140})));
+ G.disc.push(...cs);render();
+ await sleep(p.human?400:1200);
+ G.hl=null;
+ if(k===2)await steal(p,tg,t);
+ else if(!tg.out&&!G.over){
+  tg.o2--;shake(tg);floatTx(tg,'−1 O₂','#ff4d5e');
+  log(`${who(p)} take${vs(p,'','s')} an oxygen tank from ${on}.`,tg.human);
+  last(tg,`Lost a tank to ${p.human?'your':p.name+'’s'} trio`,t,1);
+  ev({a:p.id,txt:`${who(p)} take${vs(p,'','s')} an oxygen tank from ${on}`,sub:'Trios can’t be blocked by a Shield.',t,bad:tg.human});
+  G.hl=tg.id;render();await sleep(900);G.hl=null;
+  if(tg.o2<=0)eliminate(tg);
+  const room=p.o2<3;p.o2=Math.min(3,p.o2+1);
+  if(room){floatTx(p,'+1 O₂','#22c55e');log(`${who(p)} take${vs(p,'','s')} the tank and refill${vs(p,'','s')}.`)}
+  else log(`${who(p)} ${vs(p,'are','is')} already full, so the tank is lost.`);
+ }
+ render();
+}
+const playM=(p,m)=>m.set?playSet(p,m.set,m.k,m.t.id):play(p,m.i,m.t?m.t.id:null);
 function rivalsOf(p){return alive().filter(x=>x!==p)}
 function aiTarget(p,why){
  const r=rivalsOf(p);
@@ -549,6 +614,8 @@ function aiPick(p,n=0){
  const tc=G.deck[G.deck.length-1],kt=tc&&p.know[tc.id],bad=kt&&C[kt].k==='threat';
  let i;
  if(p.o2<=2&&(i=has('tank'))>=0)return{i};
+ const grp={};for(const c of p.hand)if(C[c.t].k==='set')grp[c.t]=(grp[c.t]||0)+1;
+ const trio=SETS.find(t=>grp[t]>=3),pair=SETS.find(t=>grp[t]===2);
  if(bad&&(i=has('invasion'))>=0&&p.style!=='cautious')return{i,t:aiTarget(p,'alien')};
  if(bad&&(i=has('gravity'))>=0)return{i};
  if(bad&&(i=has('shuffle'))>=0)return{i};
@@ -556,9 +623,11 @@ function aiPick(p,n=0){
  if(p.o2===1&&!p.hand.some(c=>c.t==='shield')&&(i=has('rocket'))>=0&&Math.random()<.6)return{i};
  if(!p.hand.some(c=>c.t==='shield')&&G.disc.some(c=>c.t==='shield')&&(i=has('magnet'))>=0&&Math.random()<.6)return{i};
  if(p.hand.length<=2&&(i=has('blackhole'))>=0&&Math.random()<.4*f)return{i};
+ if(trio&&Math.random()<(.55+p.agg*.4)*Math.max(f,.6))return{set:trio,k:3,t:aiTarget(p,'alien')};
  if(Math.random()<p.agg*f&&(i=has('alien'))>=0)return{i,t:aiTarget(p,'alien')};
  if(!kt&&(i=has('radar'))>=0&&Math.random()<(p.style==='cautious'?.6:.25))return{i};
  if(Math.random()<p.agg*f&&(i=has('thief'))>=0)return{i,t:aiTarget(p,'thief')};
+ if(pair&&Math.random()<p.agg*f*(p.style==='cautious'?.5:.9)*.5)return{set:pair,k:2,t:aiTarget(p,'thief')};
  if(p.style==='wildcard'&&(i=has('shuffle'))>=0&&Math.random()<.25*f)return{i};
  if((i=has('magnet'))>=0&&Math.random()<.2*f)return{i};
  if(p.style==='wildcard'&&(i=has('blackhole'))>=0&&Math.random()<.2*f)return{i};
@@ -572,7 +641,7 @@ async function aiTurn(p){
  let n=0,m;
  while(!G.over&&!p.out&&n<6&&(m=aiPick(p,n))){
   if(n)await sleep(800);
-  await play(p,m.i,m.t?m.t.id:null);n++;
+  await playM(p,m);n++;
   if(G.endTurn)break;
  }
  if(G.over||p.out)return;
@@ -602,14 +671,22 @@ async function endEarly(){if(!G.over){ev({a:0,txt:'Your turn ends without drawin
 async function onCard(i){
  const p=G.players[0];
  if(G.phase!=='act'||!canPlay(p,p.hand[i]))return;
+ const c=p.hand[i];
+ if(C[c.t].k==='set'){
+  if(G.pend!=null&&G.combo&&p.hand[G.pend].t===c.t){G.pend=null;G.combo=0;ev({a:0,txt:'Play cards, then draw',sub:'Tap a bright card to play it, or Draw to end your turn.'});return}
+  const n=cnt(p,c.t);let k=2;
+  if(n>=3){const a=await ask(`${n} ${plural(C[c.t].n)}`,`<p>Play a trio to take an oxygen tank from a rival, or a pair to take a random card.</p>`,['Trio: take a tank','Pair: take a card','Cancel']);if(a===2||G.phase!=='act')return;k=a===0?3:2}
+  G.pend=i;G.combo=k;
+  ev({a:0,txt:k===3?`Trio of ${plural(C[c.t].n)}: who loses a tank?`:`Pair of ${plural(C[c.t].n)}: who gives you a card?`,sub:'Tap a glowing rival at the top, or Cancel.',t:c.t});return}
+ G.combo=0;
  if(C[p.hand[i].t].t){G.pend=G.pend===i?null:i;if(G.pend!=null)ev({a:0,txt:`Who gets the ${C[p.hand[i].t].n}?`,sub:'Tap a glowing rival at the top, or Cancel.',t:p.hand[i].t});else ev({a:0,txt:'Play cards, then draw',sub:'Tap a bright card to play it, or Draw to end your turn.'});return}
  G.phase='busy';render();await play(p,i);if(G.over||G.endTurn)return endEarly();G.phase='act';ev({a:0,txt:'Play another card, or draw',sub:'Drawing a card ends your turn.'});
 }
 async function onPod(id){
  const p=G.players[0];if(G.phase!=='act'||G.pend==null)return;
  const tg=G.players[id];if(!tg||tg.out||tg.human)return;
- const i=G.pend;G.pend=null;G.phase='busy';render();
- await play(p,i,id);
+ const i=G.pend,k=G.combo;G.pend=null;G.combo=0;G.phase='busy';render();
+ if(k)await playSet(p,p.hand[i].t,k,id);else await play(p,i,id);
  if(G.over||G.endTurn)return endEarly();
  G.phase='act';ev({a:0,txt:'Play another card, or draw',sub:'Drawing a card ends your turn.'});
 }
@@ -617,7 +694,7 @@ async function autoHuman(p){
  await guard(async()=>{
   p.agg=.6;p.style='wildcard';
   let n=0,m;
-  while(n<6&&(m=aiPick(p,n))){G.phase='busy';await play(p,m.i,m.t?m.t.id:null);if(G.over||G.endTurn)return finishHuman();G.phase='act';n++}
+  while(n<6&&(m=aiPick(p,n))){G.phase='busy';await playM(p,m);if(G.over||G.endTurn)return finishHuman();G.phase='act';n++}
   await onDraw();
  });
 }
@@ -625,7 +702,7 @@ async function autoHuman(p){
 function advance(){
  let n=G.cur;do{n=(n+1)%4}while(G.players[n].out);
  if(n<=G.cur)G.round++;
- G.cur=n;G.acts=0;G.pend=null;
+ G.cur=n;G.acts=0;G.pend=null;G.combo=0;
 }
 async function loop(){
  try{
@@ -660,9 +737,11 @@ function closeDlg(){$('#ov').classList.remove('show')}
 $('#dlgk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!pendAsk)return;const a=pendAsk;pendAsk=null;closeDlg();a.r(+b.dataset.k)});
 
 function face(c,i,p){
- const d=C[c.t],playable=p&&G.phase==='act'&&canPlay(p,c),tag=i==null?'div':'button';
- const why=p&&G.phase==='act'&&!playable?(d.k==='react'?'Auto':c.t==='tank'&&p.o2>=3?'Full':''):'';
- return `<${tag} class="card ${p&&G.phase==='act'&&!playable?'dim':''} ${p&&!playable?'np':''} ${G&&G.pend===i&&i!=null?'sel':''}" style="--cc:${d.c}${d.fg?';--fg:'+d.fg:''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}"`:''}>${why?`<span class="why">${why}</span>`:''}<span class="ico">${ic(c.t)}</span><span class="cn">${d.n}</span><span class="cd">${d.d}</span></${tag}>`;
+ const d=C[c.t],playable=p&&G.phase==='act'&&canPlay(p,c),tag=i==null?'div':'button',isSet=d.k==='set',n=isSet&&p?cnt(p,c.t):0;
+ let why=p&&G.phase==='act'&&!playable?(d.k==='react'?'Auto':c.t==='tank'&&p.o2>=3?'Full':isSet?'Need 2':''):'';
+ if(n>=2)why=n>=3?'Trio':'Pair';
+ const sel=G&&G.pend!=null&&i!=null&&(G.pend===i||(G.combo&&p&&p.hand[G.pend]&&p.hand[G.pend].t===c.t));
+ return `<${tag} class="card ${isSet?'set':''} ${p&&G.phase==='act'&&!playable?'dim':''} ${p&&!playable?'np':''} ${sel?'sel':''}" style="--cc:${d.c}${d.fg?';--fg:'+d.fg:''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}${n>=2?' You have '+n+'.':''}"`:''}>${why?`<span class="why ${n>=2?'ok':''}">${why}</span>`:''}${isSet?`<span class="art"><svg viewBox="0 0 64 64" aria-hidden="true">${A[c.t]}</svg></span>`:`<span class="ico">${ic(c.t)}</span>`}<span class="cn">${d.n}</span><span class="cd">${d.d}</span></${tag}>`;
 }
 const tanks=p=>`<span class="o2" aria-label="${p.o2} oxygen tanks">${[0,1,2].map(k=>`<i class="tank ${k<p.o2?'f':''}"></i>`).join('')}</span>`;
 let lastEvK=-1;const lastK={};
@@ -688,7 +767,8 @@ function render(){
  $('#me').className=(cur.human&&!G.over?'on':'')+(G.hl===0?' hl':'');
  $('#mehd').innerHTML=`${av(me)}<div class="who"><div class="nm">You${cur.human&&!G.over?'<span class="tag" style="--pc:var(--you)">Your turn</span>':''}</div><div class="meta">${me.out?'Out · place '+me.place:tanks(me)+`<span>${me.hand.length} card${me.hand.length===1?'':'s'}</span>`}</div></div><div id="ctl"><button class="btn ${canDraw?'hot go':''}" id="drawb" ${canDraw?'':'disabled'}>Draw<span class="lg"> and end turn</span></button></div>`;
  const before={},hs=$('#hand').scrollLeft;if(animOn())for(const el of document.querySelectorAll('#hand [data-id]'))before[el.dataset.id]=el.getBoundingClientRect();
- $('#hand').innerHTML=me.hand.map((c,i)=>face(c,i,me)).join('')||`<p class="empty">${me.out?'You are out of oxygen. Watch who survives.':'No cards in hand.'}</p>`;
+ const first={};me.hand.forEach((c,k)=>{if(!(c.t in first))first[c.t]=k});
+ $('#hand').innerHTML=me.hand.map((c,i)=>[c,i]).sort((a,b)=>first[a[0].t]-first[b[0].t]||a[1]-b[1]).map(([c,i])=>face(c,i,me)).join('')||`<p class="empty">${me.out?'You are out of oxygen. Watch who survives.':'No cards in hand.'}</p>`;
  $('#hand').scrollLeft=hs;
  for(const el of document.querySelectorAll('#hand [data-id]')){const bb=before[el.dataset.id];if(!bb)continue;const r=el.getBoundingClientRect(),dx=bb.left-r.left,dy=bb.top-r.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}
  $('#loglist').innerHTML=G.log.map(l=>`<li class="${l.bad?'bad':''}">Round ${l.r}: ${l.s}</li>`).join('');
@@ -723,7 +803,11 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyTheme
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 applyTheme();
 $('#crew').innerHTML=PROF.map((p,id)=>av({...p,id})).join('');
-$('#gloss').innerHTML=Object.keys(C).sort((x,y)=>['act','react','threat'].indexOf(C[x].k)-['act','react','threat'].indexOf(C[y].k)).map(k=>{const d=C[k];return `<div>${face({t:k})}<div><h4>${d.n} <span class="q">×${d.q}</span></h4><p><b>${d.d}</b> ${d.tip}</p><span class="when">${d.when}</span></div></div>`}).join('');
+{const ent=k=>{const d=C[k];return `<div>${face({t:k})}<div><h4>${d.n} <span class="q">×${d.q}</span></h4><p><b>${d.d}</b> ${d.tip}</p><span class="when">${d.when}</span></div></div>`};
+ const ks=Object.keys(C);
+ $('#gloss').innerHTML=ks.filter(k=>C[k].k==='act').map(ent).join('')+ks.filter(k=>C[k].k==='react').map(ent).join('')
+ +`<div class="sets"><div><h4>Space collectibles <span class="q">6 designs ×${C[SETS[0]].q} each</span></h4><p><b>No action on their own: collect matching designs.</b> Play a <b>pair</b> on a rival and they give you a random card. Play a <b>trio</b> and you take one of their oxygen tanks (a Shield can’t block it). Matching cards sit together in your hand and show a Pair or Trio badge.</p><span class="when">Your turn, pick a rival</span></div><div class="row">${SETS.map(k=>face({t:k})).join('')}</div></div>`
+ +ks.filter(k=>C[k].k==='threat').map(ent).join('')}
 $('#rivals').innerHTML=PROF.slice(1).map((p,i)=>`<div>${av({...p,id:i+1})}<b>${p.name}</b><span>${p.blurb}</span></div>`).join('');
 
 document.addEventListener('click',e=>{
@@ -737,7 +821,7 @@ document.addEventListener('click',e=>{
  if(!G)return;
  if(t.closest('#drawb')||t.closest('#deckb'))return guard(onDraw);
  if(t.closest('#nextb')){const n=pendNext;pendNext=null;G.phase='wait';n&&n.r();return}
- if(t.closest('#cancel')){G.pend=null;ev({a:0,txt:'Play cards, then draw',sub:'Tap a bright card to play it, or Draw to end your turn.'});return}
+ if(t.closest('#cancel')){G.pend=null;G.combo=0;ev({a:0,txt:'Play cards, then draw',sub:'Tap a bright card to play it, or Draw to end your turn.'});return}
  const c=t.closest('#hand .card');if(c)return guard(()=>onCard(+c.dataset.i));
  const p=t.closest('.pod');if(p)return guard(()=>onPod(+p.dataset.p));
 });
@@ -749,7 +833,7 @@ document.addEventListener('keydown',e=>{
 
 window.claude?.hot?.snapshot?.(()=>saved?{G:saved}:{});
 function start(data){
- if(data&&data.G&&data.G.v===4&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
+ if(data&&data.G&&data.G.v===5&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
  if(AUTO)return newGame();
  openMenu();
 }

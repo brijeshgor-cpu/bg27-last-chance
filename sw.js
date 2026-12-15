@@ -1,5 +1,5 @@
 /* BG27 Last Chance offline cache. Bump VERSION when files change. */
-const VERSION = 'bg27-v2';
+const VERSION = 'bg27-v3';
 const FILES = [
   './',
   'index.html',
@@ -16,6 +16,7 @@ const FILES = [
   "icons/icon-512.png",
   "icons/maskable-512.png",
   "img/board.jpg",
+  "img/sets.jpg",
   "img/rivals.jpg",
   "img/shield.jpg",
   "img/target.jpg",
