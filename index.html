@@ -1,170 +1,275 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BG27 Last Chance</title>
-<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Draw a card each turn, survive oxygen leaks and asteroids, block with shields and send alien attacks at rivals until one astronaut still has oxygen. Dark starfield with solid, brightly coloured minimalist cards in red, green, blue, yellow, violet, teal, orange and pink. A take-that, last-one-standing card game similar to Exploding Kittens.">
+<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Draw a card each turn, survive oxygen leaks and asteroids, block with shields and send alien attacks at rivals until one astronaut still has oxygen. One-screen board with rivals on top, a live action panel in the middle and your hand of bright, minimalist coloured cards at the bottom, plus a menu with settings, night and day themes and an illustrated how-to-play guide. A take-that, last-one-standing card game similar to Exploding Kittens.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#07070d;--pan:#12121b;--pan2:#1b1b27;--line:#262634;--ink:#f3f3f7;--mute:#9b9bb0;--o2:#6fd38a;--red:#e57373;--you:#4f7dff;--sh:0 10px 30px #0008}
+:root{color-scheme:dark;--bg:#07070d;--pan:#12121b;--pan2:#1c1c28;--line:#272736;--ink:#f3f3f7;--mute:#9d9db2;--o2:#4ade80;--red:#ff4d5e;--you:#4f7dff;--sh:0 10px 30px #0008;
+ --sky:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 68% 9%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 86% 34%,#fff7 50%,transparent),radial-gradient(1px 1px at 32% 52%,#fff5 50%,transparent),radial-gradient(1px 1px at 52% 78%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 8% 72%,#fff5 50%,transparent),radial-gradient(1px 1px at 92% 88%,#fff6 50%,transparent),radial-gradient(60% 40% at 85% 0%,#4f7dff26,transparent),radial-gradient(50% 40% at 0% 100%,#ec48991c,transparent)}
+:root[data-mode=day]{color-scheme:light;--bg:#eef1f8;--pan:#ffffff;--pan2:#e7eaf3;--line:#dde1ec;--ink:#141726;--mute:#5d6478;--o2:#16a34a;--sh:0 8px 24px #1b2a5522;
+ --sky:radial-gradient(60% 40% at 85% 0%,#4f7dff22,transparent),radial-gradient(50% 40% at 0% 100%,#ec489918,transparent)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 68% 9%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 86% 34%,#fff7 50%,transparent),radial-gradient(1px 1px at 32% 52%,#fff5 50%,transparent),radial-gradient(1px 1px at 52% 78%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 8% 72%,#fff5 50%,transparent),radial-gradient(1px 1px at 92% 88%,#fff6 50%,transparent),radial-gradient(60% 40% at 85% 0%,#4f7dff22,transparent),radial-gradient(50% 40% at 0% 100%,#e07ab81a,transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;height:100%}
+body{background:var(--sky),var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
-.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:22px 0 8px}
-header h1{font-size:clamp(28px,4.2vw,42px);font-weight:800}
-header h1 span{display:block;font-size:.5em;font-weight:700;color:var(--o2);margin-top:6px;letter-spacing:0}
-header p{margin:0;color:var(--mute);flex:1 1 220px}
-.btn{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--pan2);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .12s}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em}
+:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.btn{white-space:nowrap;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--pan2);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .12s}
 .btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn.hot{background:var(--ink);color:var(--bg)}
 .btn:disabled{opacity:.3;cursor:default}
-:focus-visible{outline:3px solid var(--you);outline-offset:2px}
-.speed{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
-.speed select{font:600 16px 'Plus Jakarta Sans',sans-serif;min-height:44px;border-radius:99px;border:0;background:var(--pan2);color:var(--ink);padding:0 14px}
-main{padding-block:16px 32px}
-#opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.pod{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;background:var(--pan);border:0;border-radius:22px;padding:14px 16px;cursor:default;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
-.pod.on{box-shadow:inset 0 0 0 2px var(--pc),0 0 24px -6px var(--pc)}
-.pod.tg{cursor:pointer;box-shadow:inset 0 0 0 2px #f0c24b,0 0 26px -4px #f0c24b;animation:pulse .9s infinite alternate}
-.pod.out{opacity:.3;filter:grayscale(1)}
-.pod.hit,#me.hit{animation:hit .5s}
-@keyframes pulse{to{box-shadow:inset 0 0 0 2px #f0c24b,0 0 34px 0 #f0c24b}}
-@keyframes hit{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.av{width:56px;height:56px;grid-row:span 3}
-.nm{font-family:Sora,sans-serif;font-weight:700;font-size:18px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.nm small{font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;color:var(--mute);font-size:13px}
-.o2{display:flex;gap:6px;align-items:center}
-.tank{width:13px;height:24px;border-radius:6px 6px 4px 4px;border:2px solid var(--line);position:relative;background:transparent}
-.tank::before{content:'';position:absolute;left:2px;right:2px;top:-6px;height:4px;border-radius:2px 2px 0 0;background:var(--line)}
-.tank.f{border-color:var(--o2);background:linear-gradient(#6fd38a,#3fae65)}
-.tank.f::before{background:var(--o2)}
-.o2 b{font-size:13px;color:var(--mute);font-weight:600;margin-left:4px}
-.tok{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);align-items:center;min-height:22px}
-.backs{display:inline-flex}
-.backs i{width:10px;height:15px;border-radius:3px;background:var(--pc);border:1.5px solid var(--pan);margin-right:-4px}
-#mid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:12px}
-#table{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:20px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px;align-items:center}
-.pile{position:relative;width:96px;height:132px}
-.gback,.pile .back{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 30% 25%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#ffffff22 0 1.5px,transparent 2.5px),radial-gradient(120% 90% at 20% 0%,#4f7dff,#1b1b4a 60%,#0d0d1f);display:grid;place-items:center;box-shadow:var(--sh),inset 0 0 0 1.5px #8fa8ff66}
+.btn.go{animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ink) 18%,transparent)}}
+.ib{width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:14px}
+.ib svg{width:22px;height:22px;stroke:currentColor}
+
+#app{height:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#top{display:flex;align-items:center;gap:10px}
+#top .ttl{flex:1;font-family:Sora,sans-serif;font-weight:800;font-size:18px;line-height:1.1}
+#top .ttl small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--mute)}
+
+#opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pod{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;background:var(--pan);border:0;border-radius:20px;padding:12px 14px;cursor:default;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,transform .25s}
+.pod .av{width:48px;height:48px;grid-row:span 2}
+.pod.on{box-shadow:inset 0 0 0 2px var(--pc),0 0 28px -6px var(--pc);transform:translateY(-2px)}
+.pod.hl,#me.hl{box-shadow:inset 0 0 0 2px var(--red),0 0 28px -6px var(--red)}
+.pod.tg{cursor:pointer;box-shadow:inset 0 0 0 2px #facc15,0 0 26px -4px #facc15;animation:pulse .9s infinite alternate}
+.pod.out{opacity:.35;filter:grayscale(1)}
+.hit{animation:hit .5s}
+@keyframes pulse{to{box-shadow:inset 0 0 0 2px #facc15,0 0 34px 0 #facc15}}
+@keyframes hit{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+.nm{font-family:Sora,sans-serif;font-weight:700;font-size:16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tag{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;padding:0 8px;border-radius:99px;background:var(--pc);color:#fff}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.o2{display:inline-flex;gap:4px;align-items:center}
+.tank{width:10px;height:18px;border-radius:5px 5px 3px 3px;border:2px solid var(--line);position:relative}
+.tank::before{content:'';position:absolute;left:1px;right:1px;top:-5px;height:3px;border-radius:2px 2px 0 0;background:var(--line)}
+.tank.f{border-color:var(--o2);background:var(--o2)}.tank.f::before{background:var(--o2)}
+.act{grid-column:1/-1;margin-top:8px;font-size:13px;line-height:1.3;color:var(--mute);display:flex;gap:8px;align-items:center;min-height:34px;padding:6px 10px;border-radius:12px;background:var(--pan2)}
+.act i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ac,var(--line))}
+.act.bad{color:var(--red)}
+.act.new{animation:fresh .8s ease-out}
+@keyframes fresh{from{background:color-mix(in srgb,var(--ac,#888) 40%,var(--pan2))}}
+
+#stage{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:16px 16px 30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;overflow:hidden}
+.piles{display:flex;gap:12px}
+.pile{position:relative;width:88px;height:122px;flex:none}
+.gback,.pile .back{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 30% 25%,#ffffff2a 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#ffffff2a 0 1.5px,transparent 2.5px),radial-gradient(120% 90% at 20% 0%,#4f7dff,#1b1b4a 60%,#0d0d1f);display:grid;place-items:center;box-shadow:var(--sh),inset 0 0 0 1.5px #8fa8ff66;border:0;cursor:default;padding:0}
+button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
 .gback{position:relative}
-.gback b,.pile .back b{font-family:Sora,sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:.02em}
-.pile .n{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
-.pile .card{position:absolute;inset:0;width:100%;min-height:0;cursor:default}.pile .card .cd{display:none}
+.gback b,.pile .back b{font-family:Sora,sans-serif;font-weight:800;font-size:20px;color:#fff}
+.pile .n{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);white-space:nowrap}
+.pile .card{position:absolute;inset:0;width:100%;min-height:0;padding:9px;cursor:default}.pile .card .cd{display:none}.pile .card .cn{font-size:13px}.pile .card .ico{width:34px;height:34px;border-radius:11px}.pile .card svg{width:19px;height:19px}
 .pile.empty{border:2px dashed var(--line);border-radius:16px}
-.info h3{font-size:18px}
-.info p{margin:6px 0 0;font-size:14px;color:var(--mute)}
-#banner{grid-column:1/-1;font-family:Sora,sans-serif;font-weight:700;font-size:24px;line-height:1.15;padding-top:14px;border-top:1px solid var(--line);margin-top:6px}
-#banner small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:14px;color:var(--mute);margin-top:4px}
-#log{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:14px 20px;margin:0;list-style:none;font-size:14px;max-height:262px;overflow:auto}
-#log li{padding:6px 0;color:var(--mute);display:flex;gap:10px;align-items:baseline}
-#log li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
-#log li:first-child{color:var(--ink);font-weight:600}
-#log li.bad::before{background:var(--red)}
-#log li.bad{color:#f0a0a0}
-#me{--pc:var(--you);margin-top:12px;background:var(--pan);border-radius:24px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+#event{display:flex;align-items:center;gap:16px;min-height:122px}
+#event .av{width:52px;height:52px;flex:none}
+#event .tx{flex:1}
+#event .tx b{display:block;font-family:Sora,sans-serif;font-size:clamp(19px,2.6vw,26px);line-height:1.15}
+#event .tx small{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
+#event .tx .btn{margin-top:12px}
+#event .card{width:96px;min-height:134px;flex:none;cursor:default;padding:10px}
+#event .card .cd{display:none}
+#event.bad .tx b{color:var(--red)}
+#event.anim{animation:evin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes evin{from{opacity:0;transform:translateY(8px)}}
+
+#me{--pc:var(--you);background:var(--pan);border-radius:24px;padding:12px 14px 4px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
 #me.on{box-shadow:inset 0 0 0 2px var(--you),0 0 30px -8px var(--you)}
-#mehd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
-#mehd .av{width:48px;height:48px}
-#mehd .nm{font-size:22px}
-#ctl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-#hand{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
-.card{--cc:#999;--fg:#fff;width:126px;min-height:176px;border-radius:20px;border:0;background:linear-gradient(155deg,var(--cc),color-mix(in srgb,var(--cc) 72%,#000));color:var(--fg);padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;box-shadow:0 10px 24px -10px var(--cc),inset 0 1px 0 #ffffff40;cursor:pointer;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,opacity .28s,filter .28s}
+#mehd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#mehd .av{width:44px;height:44px}
+#mehd .who{flex:1 1 140px}
+#ctl{display:flex;gap:8px}
+#hand{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:14px 4px 12px;margin:0 -4px;scrollbar-width:thin}
+#hand>*{scroll-snap-align:start}
+#hand .empty{color:var(--mute);padding:20px 4px;min-height:168px;margin:0}
+
+.card{--cc:#999;--fg:#fff;flex:none;width:120px;min-height:168px;border-radius:20px;border:0;background:linear-gradient(155deg,var(--cc),color-mix(in srgb,var(--cc) 72%,#000));color:var(--fg);padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;box-shadow:0 10px 22px -10px var(--cc),inset 0 1px 0 #ffffff40;cursor:pointer;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,opacity .28s}
 .card::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;right:-50px;top:-50px;background:#ffffff1f;pointer-events:none}
-.card .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff33;margin-bottom:auto}
-.card svg{width:24px;height:24px;stroke:var(--fg)}
-.card .cn{font-family:Sora,sans-serif;font-weight:700;font-size:15px;line-height:1.15;margin-top:14px}
-.card .cd{font-size:13px;line-height:1.3;opacity:.88}
-.card:hover:not(.dim){transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 34px -10px var(--cc),inset 0 1px 0 #ffffff40}
+.card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#ffffff33;margin-bottom:auto}
+.card svg{width:23px;height:23px;stroke:var(--fg)}
+.card .cn{font-family:Sora,sans-serif;font-weight:700;font-size:15px;line-height:1.15;margin-top:12px}
+.card .cd{font-size:13px;line-height:1.3;opacity:.9}
+#hand .card:hover:not(.np){transform:translateY(-8px) rotate(-1deg)}
 .card.sel{transform:translateY(-10px);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--cc),0 18px 34px -8px var(--cc)}
-.card.dim{opacity:.55;cursor:default}
-#hint{margin:12px 0 0;color:var(--mute);font-size:14px}
-#ov{position:fixed;inset:0;background:#000a;backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:9}
+.card.dim{opacity:.5}.card.np{cursor:default}
+.card .why{position:absolute;right:8px;top:8px;font-size:13px;font-weight:700;background:#0006;color:#fff;padding:0 8px;border-radius:99px;z-index:1}
+
+.sheet{position:fixed;inset:0;z-index:20;background:var(--sky),var(--bg);overflow:auto;display:none}
+.sheet.show{display:block}
+.sheet .in{max-width:780px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 48px}
+.sheet .bar{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.sheet .bar h2{font-size:24px;flex:1}
+#mm{min-height:calc(100vh - 80px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+#mm h1{font-size:clamp(34px,7vw,54px);font-weight:800}
+#mm h1 span{display:block;font-size:.42em;color:#4ade80;margin-top:8px;letter-spacing:0}
+#mm p{color:var(--mute);margin:0;max-width:34ch}
+#crew{display:flex;gap:10px;margin:8px 0 10px}
+#crew .av{width:64px;height:64px}
+#mm .stack{display:grid;gap:10px;width:min(320px,100%)}
+#mm .stack .btn{min-height:54px;font-size:17px}
+.grp{background:var(--pan);border-radius:20px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:12px}
+.grp h3{font-size:17px}
+.grp p{margin:4px 0 12px;color:var(--mute);font-size:14px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--pan2);border-radius:14px;padding:4px;gap:4px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:44px;display:grid;place-items:center;border-radius:11px;font-weight:700;cursor:pointer;color:var(--mute)}
+.seg input:checked+label{background:var(--pan);color:var(--ink);box-shadow:var(--sh)}
+.seg input:focus-visible+label{outline:3px solid var(--you)}
+.sw{display:flex;align-items:center;gap:14px;cursor:pointer}
+.sw div{flex:1}.sw b{display:block;font-family:Sora,sans-serif;font-size:17px}.sw small{color:var(--mute);font-size:14px}
+.sw input{appearance:none;flex:none;width:52px;height:30px;border-radius:99px;background:var(--pan2);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.sw input::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:left .2s}
+.sw input:checked{background:var(--o2)}.sw input:checked::after{left:25px}
+.guide h3{font-size:21px;margin:34px 0 10px}
+.guide p,.guide li{color:color-mix(in srgb,var(--ink) 85%,var(--mute))}
+.guide figure{margin:14px 0 0;background:var(--pan);border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.guide figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--pan2)}
+.guide figcaption{padding:12px 16px;font-size:14px;color:var(--mute)}
+.guide figcaption b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.steps div{border-radius:18px;padding:14px;color:#fff;background:var(--sc)}
+.steps b{display:block;font-family:Sora,sans-serif;font-size:18px}
+.steps span{font-size:14px;opacity:.92}
+.gl{display:grid;gap:10px}
+.gl>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;background:var(--pan);border-radius:20px;padding:10px;box-shadow:inset 0 0 0 1px var(--line)}
+.gl .card{width:110px;min-height:150px;cursor:default}.gl .card .cd{display:none}
+.gl h4{margin:0;font-family:Sora,sans-serif;font-size:17px}
+.gl .q{font-weight:700;color:var(--mute);font-size:14px}
+.gl p{margin:4px 0 0;font-size:15px}
+.gl .when{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--pan2)}
+.rv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rv div{background:var(--pan);border-radius:18px;padding:14px;box-shadow:inset 0 0 0 1px var(--line);text-align:center}
+.rv .av{width:56px;height:56px}
+.rv b{display:block;font-family:Sora,sans-serif}.rv span{font-size:14px;color:var(--mute)}
+#loglist{list-style:none;margin:0;padding:0}
+#loglist li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+#loglist li.bad{color:var(--red)}
+
+#ov{position:fixed;inset:0;background:#000a;backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:30}
 #ov.show{display:grid}
-#dlg{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line),0 30px 80px #000;border-radius:28px;padding:24px;max-width:460px;width:100%}
-#dlg h2{font-size:28px;margin-bottom:8px}
+#dlg{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line),0 30px 80px #0008;border-radius:28px;padding:24px;max-width:460px;width:100%}
+#dlg h2{font-size:26px;margin-bottom:8px}
 #dlg .body{color:var(--mute)}
 #dlg .body .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-#dlg .body .card{width:112px;min-height:160px;cursor:default}
+#dlg .body .card{width:106px;min-height:150px;cursor:default}
 #dlg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 #dlg ol{padding-left:22px;color:var(--ink);font-weight:600}
-#flash{position:fixed;inset:0;display:none;opacity:0;transition:opacity .3s ease;place-items:center;align-content:center;gap:14px;pointer-events:none;z-index:8;background:#0009}
+#flash{position:fixed;inset:0;display:none;opacity:0;transition:opacity .3s ease;place-items:center;align-content:center;gap:14px;pointer-events:none;z-index:25;background:#000a}
 #flash.show{display:grid}#flash.in{opacity:1}
 #flash .card{width:190px;min-height:260px;padding:18px;animation:pop .5s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 60px -6px var(--cc)}
 #flash .card .cn{font-size:22px}#flash .card .ico{width:64px;height:64px;border-radius:20px}#flash .card svg{width:36px;height:36px}#flash .card .cd{font-size:16px}
-#flash p{margin:0;font-family:Sora,sans-serif;font-weight:800;font-size:22px;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px}
+#flash p{margin:0;font-family:Sora,sans-serif;font-weight:800;font-size:22px;background:#fff;color:#07070d;padding:6px 16px;border-radius:99px}
 @keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
-.ghost{position:fixed;left:0;top:0;z-index:7;pointer-events:none;will-change:transform,opacity}
+.ghost{position:fixed;left:0;top:0;z-index:24;pointer-events:none;will-change:transform,opacity}
 .ghost>*{width:100%!important;height:100%!important;min-height:0!important;margin:0}
 .ghost .card .cd{display:none}
-#rules{padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line);margin-top:12px}
-#rules h2{font-size:clamp(28px,4vw,40px);font-weight:800}
-#rules h3{font-size:22px;margin:0 0 12px}
-.lead{font-size:18px;color:#d9d9e4;max-width:60ch;margin:12px 0 0}
-.rcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;margin-top:32px}
-.rcols ol{margin:0;padding-left:22px}.rcols li{margin-bottom:6px}
-.rcols .note{color:var(--mute)}
-#ref{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#ref .card{width:auto;min-height:200px;cursor:default}
-#ref .card em{position:absolute;right:12px;top:12px;font-style:normal;font-size:14px;font-weight:800;z-index:1}
-footer{color:var(--mute);font-size:14px;padding-block:20px;border-top:1px solid var(--line)}
-@media(max-width:860px){#mid,.rcols{grid-template-columns:minmax(0,1fr)}#opps{grid-template-columns:minmax(0,1fr)}.pod{grid-template-columns:44px minmax(0,1fr);padding:12px 14px}.pod .av{width:44px;height:44px}}
-@media(max-width:560px){#table{grid-template-columns:auto auto}.info{grid-column:1/-1;margin-top:18px}#hand{gap:8px}#hand .card{width:calc(33.3% - 6px);min-height:160px;padding:10px}#hand .card .cn{font-size:14px}#ref{grid-template-columns:repeat(2,minmax(0,1fr))}#ctl{margin-left:0;width:100%}#ctl .btn{flex:1}}
+.float{position:fixed;z-index:26;pointer-events:none;font-family:Sora,sans-serif;font-weight:800;font-size:22px;padding:2px 12px;border-radius:99px;color:#fff;transform:translate(-50%,-50%);white-space:nowrap}
+
+@media(max-width:700px){
+ #opps{gap:8px}
+ .pod{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:10px 8px;gap:4px}
+ .pod .av{width:40px;height:40px;grid-row:auto}
+ .pod .nm{justify-content:center;font-size:15px}.pod .tag{display:none}
+ .pod .meta{justify-content:center;gap:6px}
+ #mehd{flex-wrap:nowrap;gap:10px}#mehd .av{width:38px;height:38px}#mehd .who{flex:1 1 auto}
+ .act{margin-top:4px;min-height:52px;text-align:left;padding:6px 8px;align-items:flex-start;width:100%}
+ .act i{margin-top:5px}
+ #stage{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+ .piles{display:none}
+ #event{min-height:0}
+ #event .av{width:40px;height:40px}
+ #event .card{width:78px;min-height:108px;padding:8px}#event .card .cn{font-size:12px;margin-top:6px}#event .card .ico{width:30px;height:30px}#event .card svg{width:17px;height:17px}
+ .card{width:108px;min-height:156px;padding:10px}.card .cn{font-size:14px}
+ #ctl{gap:6px}#ctl .btn{padding:0 14px}
+ .steps,.rv{grid-template-columns:minmax(0,1fr)}
+ .gl>div{grid-template-columns:90px minmax(0,1fr)}.gl .card{width:90px;min-height:124px;padding:9px}.gl .card .cn{font-size:13px}
+}
+@media(max-height:620px){body{overflow:auto}#app{height:auto}}
+.noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="band"><div class="wrap">
-<h1>BG27 Last Chance<span>Lost in Space</span></h1>
-<p>Don't run out of oxygen! Four astronauts, one damaged ship. The last astronaut with oxygen wins.</p>
-<label class="speed" for="pace">AI speed <select id="pace"><option value="1.6">Relaxed</option><option value="1" selected>Normal</option><option value="0.55">Fast</option></select></label>
-<button class="btn hot" id="newg">New game</button>
-<a class="btn" href="#rules" style="display:inline-grid;place-items:center;text-decoration:none;color:var(--ink)">Rules</a>
-</div></header>
-
-<main class="band"><div class="wrap">
-<section id="opps" aria-label="Opponents"></section>
-<div id="mid">
-  <section id="table" aria-label="Table">
-    <div class="pile" id="deck"></div>
-    <div class="pile" id="disc"></div>
-    <div class="info"><h3>Ship status</h3><p id="stat"></p></div>
-    <div id="banner"></div>
-  </section>
-  <ul id="log" aria-live="polite"></ul>
-</div>
-<section id="me" aria-label="Your astronaut">
+<div id="app">
+ <header id="top">
+  <button class="btn ib" id="menub" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="ttl">BG27 Last Chance<small id="round">Lost in Space</small></div>
+  <button class="btn" id="logb">Log</button>
+ </header>
+ <section id="opps" aria-label="Rival astronauts"></section>
+ <section id="stage" aria-label="Table">
+  <div class="piles"><div class="pile" id="deck"></div><div class="pile" id="disc"></div></div>
+  <div id="event" aria-live="polite"></div>
+ </section>
+ <section id="me" aria-label="You">
   <div id="mehd"></div>
   <div id="hand"></div>
-  <p id="hint"></p>
-</section>
-</div></main>
+ </section>
+</div>
 
-<section id="rules" class="band"><div class="wrap">
-<h2>How to play</h2>
-<p class="lead">Four astronauts are trapped aboard a damaged spaceship. Each astronaut starts with three oxygen tanks. The last astronaut with oxygen wins.</p>
-<div class="rcols">
-<div>
-<h3>Simple rules</h3>
-<ol>
-<li>Four players, each starting with three oxygen tanks and five safe cards.</li>
-<li>Draw one card on your turn.</li>
-<li>If you draw an Oxygen Leak or Asteroid, it happens immediately.</li>
-<li>Play one action card if you wish.</li>
-<li>Pass to the next player.</li>
-<li>Lose all your oxygen tanks and you're out.</li>
-<li>The last player remaining wins!</li>
-</ol>
-<p class="note">Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one.</p>
-</div>
-<div>
-<h3>The cards</h3>
-<div id="ref"></div>
-</div>
-</div>
-</div></section>
-<footer class="band"><div class="wrap">BG27 Last Chance: Lost in Space. Rivals: Vex attacks the leader, Mara plays safe, Kade is unpredictable.</div></footer>
+<div class="sheet" id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="in">
+ <div data-v="main">
+  <div id="mm">
+   <h1>BG27 Last Chance<span>Lost in Space</span></h1>
+   <div id="crew"></div>
+   <p>Four astronauts, one damaged ship. Don't run out of oxygen: the last astronaut breathing wins.</p>
+   <div class="stack">
+    <button class="btn hot" id="resume" hidden>Resume game</button>
+    <button class="btn" id="play">New game</button>
+    <button class="btn" data-go="howto">How to play</button>
+    <button class="btn" data-go="settings">Settings</button>
+   </div>
+  </div>
+ </div>
+ <div data-v="settings" hidden>
+  <div class="bar"><button class="btn ib" data-go="main" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Settings</h2></div>
+  <div class="grp"><h3>Theme</h3><p>Night is the dark starfield; Day is light. Auto follows your device.</p>
+   <div class="seg" role="radiogroup" aria-label="Theme"><input type="radio" name="theme" id="th-auto" value="auto"><label for="th-auto">Auto</label><input type="radio" name="theme" id="th-night" value="night"><label for="th-night">Night</label><input type="radio" name="theme" id="th-day" value="day"><label for="th-day">Day</label></div></div>
+  <div class="grp"><h3>Rival speed</h3><p>How long the AI astronauts take over each move.</p>
+   <div class="seg" role="radiogroup" aria-label="Rival speed"><input type="radio" name="speed" id="sp-slow" value="slow"><label for="sp-slow">Slow</label><input type="radio" name="speed" id="sp-normal" value="normal"><label for="sp-normal">Normal</label><input type="radio" name="speed" id="sp-fast" value="fast"><label for="sp-fast">Fast</label></div></div>
+  <div class="grp"><label class="sw" for="st-step"><div><b>Pause after each rival</b><small>Wait for you to tap Continue before the next astronaut plays.</small></div><input type="checkbox" id="st-step"></label></div>
+  <div class="grp"><label class="sw" for="st-anim"><div><b>Card animations</b><small>Cards fly between the deck, hands and discard pile.</small></div><input type="checkbox" id="st-anim"></label></div>
+ </div>
+ <div data-v="howto" hidden class="guide">
+  <div class="bar"><button class="btn ib" data-go="main" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>How to play</h2></div>
+  <p>Four astronauts are trapped aboard a damaged spaceship. Each starts with <b>three oxygen tanks</b> and five safe cards. Lose all your tanks and you're out. <b>The last astronaut with oxygen wins.</b></p>
+  <div class="steps">
+   <div style="--sc:#4f7dff"><b>1. Draw</b><span>Tap Draw or the deck to take one card.</span></div>
+   <div style="--sc:#e5384a"><b>2. Survive</b><span>Oxygen Leaks and Asteroids hit the moment they're drawn.</span></div>
+   <div style="--sc:#0f9488"><b>3. Act and pass</b><span>Play one action card if you want, then End turn.</span></div>
+  </div>
+  <h3>The board</h3>
+  <figure><img src="img/board.jpg" alt="Game board: three rivals across the top, the action panel in the middle, your hand of cards at the bottom" loading="lazy"><figcaption><b>Rivals</b> sit across the top with their oxygen tanks, card count and their last move. <b>The middle panel</b> announces every move as it happens. <b>Your hand</b> is at the bottom: swipe sideways if you hold many cards.</figcaption></figure>
+  <h3>Draw, and watch for threats</h3>
+  <figure><img src="img/threat.jpg" alt="An Oxygen Leak card revealed in the middle of the screen" loading="lazy"><figcaption>Draw an <b>Oxygen Leak</b> or <b>Asteroid</b> and it is revealed full screen and takes effect at once.</figcaption></figure>
+  <h3>Block with a Shield</h3>
+  <figure><img src="img/shield.jpg" alt="A prompt asking whether to play a Shield or lose a tank" loading="lazy"><figcaption>Whenever you would lose a tank and hold a <b>Shield</b>, the game asks if you want to use it. Shields are never played on your own turn.</figcaption></figure>
+  <h3>Attack a rival</h3>
+  <figure><img src="img/target.jpg" alt="An Alien Attack card selected, with the rival panels glowing yellow to be picked" loading="lazy"><figcaption>Tap <b>Alien Attack</b> or <b>Space Thief</b>, then tap the glowing rival you want to target. Tap Cancel to change your mind.</figcaption></figure>
+  <h3>Follow your rivals</h3>
+  <figure><img src="img/rivals.jpg" alt="A rival's turn: their panel glows and the middle panel shows the card they played" loading="lazy"><figcaption>The astronaut whose turn it is glows. Each panel keeps their <b>last move</b>, a rival who was just hit glows red, and floating +1 / −1 markers show oxygen changing. Open <b>Log</b> for the full history.</figcaption></figure>
+  <h3>Card glossary</h3>
+  <div class="gl" id="gloss"></div>
+  <h3>Your rivals</h3>
+  <div class="rv" id="rivals"></div>
+  <h3>The rules in full</h3>
+  <ol>
+   <li>Four players, each starting with three oxygen tanks and five safe cards.</li>
+   <li>Draw one card on your turn.</li>
+   <li>If you draw an Oxygen Leak or Asteroid, it happens immediately.</li>
+   <li>Play one action card if you wish.</li>
+   <li>Pass to the next player.</li>
+   <li>Lose all your oxygen tanks and you're out.</li>
+   <li>The last player remaining wins!</li>
+  </ol>
+  <p>Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one. The deck has 50 cards.</p>
+ </div>
+</div></div>
+
+<div class="sheet" id="logp" role="dialog" aria-modal="true" aria-label="Activity log"><div class="in">
+ <div class="bar"><button class="btn ib" id="logx" aria-label="Close log"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Activity log</h2></div>
+ <ul id="loglist"></ul>
+</div></div>
 
 <div id="flash"></div>
 <div id="ov"><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><h2 id="dlgt"></h2><div class="body" id="dlgb"></div><div class="bt" id="dlgk"></div></div></div>
@@ -173,17 +278,20 @@ footer{color:var(--mute);font-size:14px;padding-block:20px;border-top:1px solid 
 {
 const $=s=>document.querySelector(s);
 const AUTO=!!window.BG27_AUTO;
-let SPEED=AUTO?0:1,PACE=1;try{PACE=+localStorage.getItem('bg27pace')||1}catch(e){}
 const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={theme:'auto',speed:'normal',step:false,anim:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('bg27s')||'{}'))}catch(e){}
+const MUL={slow:1.6,normal:1,fast:.5};
+let SPEED=AUTO?0:1;
 const C={
- leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:8,c:'#ff4d5e'},
- tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:6,c:'#22c55e'},
- shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:10,c:'#3b82f6'},
- alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15'},
- radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:5,c:'#8b5cf6'},
- shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:5,c:'#14b8a6'},
- thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:6,c:'#f97316'},
- asteroid:{n:'Asteroid',k:'threat',d:'Everyone loses 1 oxygen tank, including you.',q:4,c:'#ec4899'},
+ leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:8,c:'#ff4d5e',when:'Happens when drawn',tip:'You can’t avoid drawing it, so keep a Shield in hand to survive it.'},
+ tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:6,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
+ shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:10,c:'#3b82f6',when:'Automatic prompt',tip:'Blocks a Leak, Asteroid or Alien Attack. You’re asked whether to use it when you would lose a tank.'},
+ alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
+ radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:5,c:'#8b5cf6',when:'Your turn',tip:'Shows the next three cards; the left one is drawn next. Pair it with Shuffle.'},
+ shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:5,c:'#14b8a6',when:'Your turn',tip:'Best after Radar shows a Leak or Asteroid coming up.'},
+ thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:6,c:'#f97316',when:'Your turn, pick a rival',tip:'Rivals with big hands are more likely to be holding Shields.'},
+ asteroid:{n:'Asteroid',k:'threat',d:'Everyone loses 1 oxygen tank, including you.',q:4,c:'#ec4899',when:'Happens when drawn',tip:'Hits whoever drew it first, then everyone else in turn order.'},
 };
 const I={
  leak:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>',
@@ -198,18 +306,21 @@ const I={
 const ic=t=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[t]}</svg>`;
 const PROF=[
  {name:'You',human:1,col:'#4f7dff',style:'commander'},
- {name:'Vex',col:'#ff5d5d',style:'aggressive',agg:.85},
- {name:'Mara',col:'#2dd4bf',style:'cautious',agg:.4},
- {name:'Kade',col:'#f5b83d',style:'wildcard',agg:.6},
+ {name:'Vex',col:'#a78bfa',style:'aggressive',agg:.85,blurb:'Attacks whoever has the most oxygen.'},
+ {name:'Mara',col:'#14b8a6',style:'cautious',agg:.4,blurb:'Scans the deck and plays it safe.'},
+ {name:'Kade',col:'#f59e0b',style:'wildcard',agg:.6,blurb:'Unpredictable. Anything goes.'},
 ];
 function av(p){
- const v=p.id,ant=v===1?'<path d="M32 8V2" stroke="#e8e8f0" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="2.5" r="2.5" fill="'+p.col+'"/>':v===3?'<rect x="44" y="12" width="6" height="10" rx="2" fill="#c9c9d6"/>':'';
- return `<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${p.col}" opacity=".18"/><path d="M12 64c1-11 9-16 20-16s19 5 20 16z" fill="#e8e8f0"/><rect x="26" y="50" width="12" height="7" rx="2" fill="${p.col}"/>${ant}<circle cx="32" cy="29" r="19" fill="#e8e8f0"/><path d="M32 10a19 19 0 0 1 0 38a14 19 0 0 0 0-38z" fill="#0000001a"/><rect x="18" y="19" width="28" height="19" rx="9.5" fill="${p.col}"/><rect x="20.5" y="21.5" width="23" height="14" rx="7" fill="#0b0b18"/><path d="M24 25.5c1.5-1.6 3.5-2 5.5-2" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round" fill="none"/>${v===2?'<circle cx="12.5" cy="29" r="3" fill="'+p.col+'"/><circle cx="51.5" cy="29" r="3" fill="'+p.col+'"/>':''}</svg>`;
+ const v=p.id,ant=v===1?`<path d="M32 8V2" stroke="#e8e8f0" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="2.5" r="2.5" fill="${p.col}"/>`:v===3?'<rect x="44" y="12" width="6" height="10" rx="2" fill="#c9c9d6"/>':'';
+ return `<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${p.col}" opacity=".2"/><path d="M12 64c1-11 9-16 20-16s19 5 20 16z" fill="#e8e8f0"/><rect x="26" y="50" width="12" height="7" rx="2" fill="${p.col}"/>${ant}<circle cx="32" cy="29" r="19" fill="#e8e8f0"/><path d="M32 10a19 19 0 0 1 0 38a14 19 0 0 0 0-38z" fill="#0000001a"/><rect x="18" y="19" width="28" height="19" rx="9.5" fill="${p.col}"/><rect x="20.5" y="21.5" width="23" height="14" rx="7" fill="#0b0b18"/><path d="M24 25.5c1.5-1.6 3.5-2 5.5-2" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round" fill="none"/>${v===2?`<circle cx="12.5" cy="29" r="3" fill="${p.col}"/><circle cx="51.5" cy="29" r="3" fill="${p.col}"/>`:''}</svg>`;
 }
 
-let G=null,saved=null,pendAsk=null,pendTurn=null;
+let G=null,saved=null,pendAsk=null,pendTurn=null,pendNext=null,PAUSED=false,resumeQ=[];
 const ABORT='abort';
-const sleep=ms=>{const g=G;return new Promise((r,j)=>setTimeout(()=>G===g?r():j(ABORT),ms*SPEED*PACE))};
+const mul=()=>MUL[S.speed]||1;
+const waitPause=async()=>{while(PAUSED)await new Promise(r=>resumeQ.push(r))};
+const sleep=ms=>{const g=G;return new Promise((r,j)=>setTimeout(async()=>{await waitPause();G===g?r():j(ABORT)},ms*SPEED*mul()))};
+function setPaused(v){PAUSED=v;if(!v)resumeQ.splice(0).forEach(f=>f())}
 const rnd=n=>Math.random()*n|0;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const card=t=>({id:++G.u,t});
@@ -218,38 +329,53 @@ const who=p=>p.human?'You':p.name;
 const vs=(p,a,b)=>p.human?a:b;
 const rectOf=el=>el?el.getBoundingClientRect():null;
 const seat=p=>p.human?$('#mehd .av'):document.querySelector(`.pod[data-p="${p.id}"] .av`);
+const animOn=()=>!AUTO&&!CALM&&S.anim&&SPEED;
 const BACK='<div class="gback"><b>BG27</b></div>';
+const deckR=()=>{const r=rectOf($('#deck .back'));return r&&r.width?r:rectOf($('#event'))};
+const discR=()=>{const r=rectOf($('#disc'));return r&&r.width?r:rectOf($('#event'))};
 
 async function fly(html,fr,tr,o={}){
- if(AUTO||CALM||!fr||!tr||!SPEED)return;
- const w=o.w||96,h=o.h||132,g=document.createElement('div');
+ if(!animOn()||!fr||!tr)return;
+ const w=o.w||88,h=o.h||122,g=document.createElement('div');
  g.className='ghost';g.style.width=w+'px';g.style.height=h+'px';g.innerHTML=html;document.body.appendChild(g);
  const c=r=>[r.left+r.width/2-w/2,r.top+r.height/2-h/2],[x0,y0]=c(fr),[x1,y1]=c(tr),s0=o.s0??1,s1=o.s1??1,r0=o.r??-8;
- const a=g.animate([{transform:`translate(${x0}px,${y0}px) scale(${s0}) rotate(${r0}deg)`,opacity:o.o0??1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-40}px) scale(${(s0+s1)/2*1.06}) rotate(${r0/3}deg)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(${s1}) rotate(0deg)`,opacity:o.o1??1}],{duration:(o.ms||650)*SPEED*Math.min(PACE,1.3),easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+ const a=g.animate([{transform:`translate(${x0}px,${y0}px) scale(${s0}) rotate(${r0}deg)`,opacity:o.o0??1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-40}px) scale(${(s0+s1)/2*1.06}) rotate(${r0/3}deg)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(${s1}) rotate(0deg)`,opacity:o.o1??1}],{duration:(o.ms||750)*SPEED*Math.min(Math.max(mul(),.7),1.3),easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
  try{await a.finished}catch(e){}
  g.remove();
+}
+function floatTx(p,txt,col){
+ if(AUTO)return;
+ const r=rectOf(seat(p));if(!r)return;
+ const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.background=col;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';
+ document.body.appendChild(f);
+ if(!f.animate||CALM||!S.anim){setTimeout(()=>f.remove(),1600);return}
+ const a=f.animate([{opacity:0,transform:'translate(-50%,-30%) scale(.7)'},{opacity:1,transform:'translate(-50%,-90%) scale(1.05)',offset:.2},{opacity:1,transform:'translate(-50%,-120%)',offset:.75},{opacity:0,transform:'translate(-50%,-150%)'}],{duration:1700,easing:'ease-out',fill:'forwards'});
+ a.finished.then(()=>f.remove(),()=>f.remove());
 }
 async function flash(c,p,label){
  if(AUTO)return;
  const f=$('#flash');
- f.innerHTML=face(c)+`<p>${label||vs(p,'You drew it',p.name+' drew it')}</p>`;
+ f.innerHTML=face(c)+`<p>${label||vs(p,'You drew it!',p.name+' drew it!')}</p>`;
  f.classList.add('show');void f.offsetWidth;f.classList.add('in');
- try{await sleep(1300)}finally{f.classList.remove('in');setTimeout(()=>{if(!f.classList.contains('in'))f.classList.remove('show')},300)}
+ try{await sleep(1700)}finally{f.classList.remove('in');setTimeout(()=>{if(!f.classList.contains('in'))f.classList.remove('show')},300)}
 }
 function shake(p){
  if(AUTO)return;
  const el=p.human?$('#me'):document.querySelector(`.pod[data-p="${p.id}"]`);
  if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
 }
+function ev(o){G.ev={...o,k:(G.ev?.k||0)+1};render()}
+function last(p,txt,t,bad){p.last={txt,t:t||null,bad:!!bad,k:(p.last?.k||0)+1}}
 
 function newGame(){
  if(pendAsk){pendAsk.j(ABORT);pendAsk=null}
  if(pendTurn){pendTurn.j(ABORT);pendTurn=null}
- closeDlg();
- G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,o2v:1};
+ if(pendNext){pendNext.j(ABORT);pendNext=null}
+ closeDlg();setPaused(false);
+ G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:2,ev:null,hl:null};
  const safe=[];for(const k in C)if(C[k].k!=='threat')for(let i=0;i<C[k].q;i++)safe.push(k);
  shuffle(safe);
- G.players=PROF.map((p,id)=>({...p,id,o2:3,hand:safe.splice(0,5).map(card),out:0,place:0,know:{}}));
+ G.players=PROF.map((p,id)=>({...p,id,o2:3,hand:safe.splice(0,5).map(card),out:0,place:0,know:{},last:{txt:'Waiting',k:0}}));
  G.deck=safe.map(card);
  for(const k in C)if(C[k].k==='threat')for(let i=0;i<C[k].q;i++)G.deck.push(card(k));
  shuffle(G.deck);
@@ -258,9 +384,9 @@ function newGame(){
  SPEED=AUTO?0:1;
  loop();
 }
-function log(s,bad){G.log.unshift({s,bad});G.log.length=Math.min(G.log.length,40)}
+function log(s,bad){G.log.unshift({s,bad,r:G.round});G.log.length=Math.min(G.log.length,120)}
 function topCard(){
- if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[];G.rebuilt++;log('The draw pile is empty. Discards are shuffled into a new one.',1)}
+ if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[];G.rebuilt++;log('The draw pile ran out. Discards are shuffled into a new one.',1)}
  return G.deck.pop();
 }
 
@@ -268,18 +394,21 @@ async function drawFor(p){
  const c=topCard(),d=C[c.t];
  if(d.k!=='threat'){
   p.hand.push(c);log(vs(p,`You draw ${d.n}.`,`${p.name} draws a card.`));
-  if(p.human){render();const el=document.querySelector(`#hand [data-id="${c.id}"]`);if(el){el.style.opacity='0';const r=rectOf(el);await fly(face(c),rectOf($('#deck')),r,{w:r.width,h:r.height,s0:96/r.width});el.style.opacity=''}}
-  else{const t=rectOf(seat(p));render();await fly(BACK,rectOf($('#deck')),t,{s1:.45,o1:.2})}
+  last(p,vs(p,'Drew '+d.n,'Drew a card'));
+  if(p.human){ev({a:0,txt:`You drew ${d.n}`,sub:'Play one action card, or end your turn.',t:c.t});const el=document.querySelector(`#hand [data-id="${c.id}"]`);if(el){el.style.opacity='0';if(el.scrollIntoView)el.scrollIntoView({block:'nearest',inline:'nearest'});const r=rectOf(el);await fly(face(c),deckR(),r,{w:r.width,h:r.height,s0:.75});el.style.opacity=''}}
+  else{ev({a:p.id,txt:`${p.name} draws a card`,sub:'Safe draw: no threat this time.'});await fly(BACK,deckR(),rectOf(seat(p)),{s1:.45,o1:.2})}
   render();return;
  }
- await fly(BACK,rectOf($('#deck')),{left:innerWidth/2,top:innerHeight/2,width:0,height:0},{s1:1.3,ms:450});
- log(`${who(p)} draw${vs(p,'','s')} an ${d.n}!`,1);render();
+ await fly(BACK,deckR(),{left:innerWidth/2,top:innerHeight/2,width:0,height:0},{s1:1.3,ms:450});
+ log(`${who(p)} draw${vs(p,'','s')} an ${d.n}!`,1);
+ last(p,'Drew an '+d.n,c.t,1);
+ ev({a:p.id,txt:`${who(p)} drew an ${d.n}!`,sub:d.d,t:c.t,bad:1});
  await flash(c,p);
  G.disc.push(c);render();
  if(c.t==='leak')await hurt(p,'Oxygen Leak');
  else{
   const n=G.players.length;
-  for(let k=0;k<n&&!G.over;k++){const q=G.players[(p.id+k)%n];if(!q.out){await hurt(q,'Asteroid');if(!q.out)await sleep(250)}}
+  for(let k=0;k<n&&!G.over;k++){const q=G.players[(p.id+k)%n];if(!q.out){await hurt(q,'Asteroid');if(!q.out)await sleep(400)}}
  }
 }
 
@@ -290,18 +419,29 @@ async function hurt(p,cause,from){
   const use=p.human?(await ask(cause+'!',`<p>${from?from.name+' sends an Alien Attack at you. ':''}Play a Shield to keep your oxygen tank? You have ${p.hand.filter(h=>h.t==='shield').length}.</p>`,['Play Shield','Lose a tank']))===0:true;
   if(use){
    const s=p.hand.splice(i,1)[0];G.disc.push(s);
-   log(`${who(p)} block${vs(p,'','s')} the ${cause} with a Shield.`);render();
-   if(!p.human&&!AUTO)await fly(face(s),rectOf(seat(p)),rectOf($('#disc')),{s0:.45,ms:500});
+   log(`${who(p)} block${vs(p,'','s')} the ${cause} with a Shield.`);
+   last(p,'Blocked '+cause+' with a Shield','shield');
+   ev({a:p.id,txt:`${who(p)} block${vs(p,'','s')} it with a Shield`,sub:`The ${cause} does no damage.`,t:'shield'});
+   floatTx(p,'Blocked','#3b82f6');
+   if(!p.human)await fly(face(s),rectOf(seat(p)),discR(),{s0:.45,ms:550});
+   await sleep(900);
    return;
   }
  }
- p.o2--;shake(p);log(`${who(p)} lose${vs(p,'','s')} an oxygen tank to the ${cause}.`,1);render();
+ p.o2--;shake(p);floatTx(p,'−1 O₂','#ff4d5e');
+ log(`${who(p)} lose${vs(p,'','s')} an oxygen tank to the ${cause}.`,1);
+ last(p,`Lost a tank to ${cause==='Alien Attack'&&from?from.name+'’s attack':'the '+cause}`,null,1);
+ G.hl=p.id;render();
+ await sleep(900);
+ G.hl=null;
  if(p.o2<=0)eliminate(p);
+ render();
 }
 function eliminate(p){
  p.out=1;p.o2=0;G.disc.push(...p.hand);p.hand=[];
  const a=alive();p.place=a.length+1;
  log(`${who(p)} ${vs(p,'are','is')} out of oxygen.`,1);
+ last(p,'Out of oxygen',null,1);
  if(a.length===1){a[0].place=1;G.over=1;log(`${who(a[0])} ${vs(a[0],'are','is')} the last astronaut breathing.`)}
  render();
 }
@@ -316,21 +456,27 @@ async function play(p,i,tid){
  const src=rectOf(p.human?document.querySelector(`#hand [data-id="${p.hand[i].id}"]`):seat(p));
  const c=p.hand.splice(i,1)[0],d=C[c.t],tg=tid!=null?G.players[tid]:null;
  G.acts++;
- log(`${who(p)} play${vs(p,'','s')} ${d.n}${tg?' on '+vs(tg,'you',tg.name):''}.`);render();
- await fly(face(c),src,rectOf(tg?seat(tg):$('#disc')),{s0:p.human?1:.45,s1:tg?.6:1,ms:p.human?600:800});
+ log(`${who(p)} play${vs(p,'','s')} ${d.n}${tg?' on '+vs(tg,'you',tg.name):''}.`);
+ last(p,`Played ${d.n}${tg?' on '+vs(tg,'you',tg.name):''}`,c.t);
+ G.hl=tg?tg.id:null;
+ ev({a:p.id,txt:`${who(p)} play${vs(p,'','s')} ${d.n}${tg?' on '+vs(tg,'you',tg.name):''}`,sub:d.d,t:c.t,bad:tg&&tg.human});
+ await fly(face(c),src,tg?rectOf(seat(tg)):discR(),{s0:p.human?1:.45,s1:tg?.6:1,ms:p.human?650:900});
  G.disc.push(c);render();
- await sleep(p.human?250:600);
+ await sleep(p.human?400:1200);
+ G.hl=null;
  switch(c.t){
-  case 'tank':p.o2=Math.min(3,p.o2+1);log(`${who(p)} refill${vs(p,'','s')} a tank.`);break;
+  case 'tank':p.o2=Math.min(3,p.o2+1);floatTx(p,'+1 O₂','#22c55e');log(`${who(p)} refill${vs(p,'','s')} a tank.`);break;
   case 'alien':await hurt(tg,'Alien Attack',p);break;
   case 'thief':{
-   if(!tg.hand.length){log(`${who(tg)} ${vs(tg,'have','has')} nothing to steal.`);break}
+   if(!tg.hand.length){log(`${who(tg)} ${vs(tg,'have','has')} nothing to steal.`);ev({a:p.id,txt:`${who(tg)} ${vs(tg,'have','has')} nothing to steal`});break}
    const x=tg.hand.splice(rnd(tg.hand.length),1)[0];render();
-   await fly(p.human?face(x):BACK,rectOf(seat(tg)),rectOf(seat(p)),{s0:.5,s1:.6});p.hand.push(x);
-   log(p.human?`You steal ${C[x.t].n} from ${tg.name}.`:tg.human?`${p.name} steals your ${C[x.t].n}.`:`${p.name} steals a card from ${tg.name}.`,tg.human);break}
+   await fly(p.human||tg.human?face(x):BACK,rectOf(seat(tg)),rectOf(seat(p)),{s0:.5,s1:.6});p.hand.push(x);
+   last(tg,`Lost a card to ${p.human?'you':p.name}`,'thief',1);
+   const m=p.human?`You steal ${C[x.t].n} from ${tg.name}`:tg.human?`${p.name} steals your ${C[x.t].n}`:`${p.name} steals a card from ${tg.name}`;
+   log(m+'.',tg.human);ev({a:p.id,txt:m,t:p.human||tg.human?x.t:'thief',bad:tg.human});await sleep(600);break}
   case 'radar':{
    const t3=G.deck.slice(-3).reverse();
-   if(p.human)await ask('Radar: next three cards',`<p>${t3.length?'Left is the next card to be drawn.':'The draw pile is empty.'}</p><div class="row">${t3.map(x=>face(x)).join('')}</div>`,['Got it']);
+   if(p.human)await ask('Radar: next three cards',`<p>${t3.length?'The left card is drawn next.':'The draw pile is empty.'}</p><div class="row">${t3.map(x=>face(x)).join('')}</div>`,['Got it']);
    else t3.forEach(x=>p.know[x.id]=x.t);
    break}
   case 'shuffle':shuffle(G.deck);log('The draw pile is shuffled.');break;
@@ -360,17 +506,22 @@ function aiPick(p){
  return null;
 }
 async function aiTurn(p){
- G.phase='ai';render();
- await sleep(1100);
+ G.phase='ai';last(p,'Thinking…');
+ ev({a:p.id,txt:`${p.name}’s turn`,sub:`${p.style[0].toUpperCase()+p.style.slice(1)} astronaut. Drawing a card…`});
+ await sleep(1500);
  await drawFor(p);
  if(G.over||p.out)return;
+ await sleep(1200);
  const m=aiPick(p);
- if(m){await sleep(1000);await play(p,m.i,m.t?m.t.id:null)}
+ if(m){ev({a:p.id,txt:`${p.name} is choosing a card…`,sub:`${p.hand.length} cards in hand.`});await sleep(900);await play(p,m.i,m.t?m.t.id:null)}
+ else{last(p,'Kept their cards');ev({a:p.id,txt:`${p.name} keeps their cards`,sub:'No action this turn.'});log(`${p.name} plays nothing.`)}
  if(G.over)return;
- await sleep(900);
+ await sleep(1300);
+ if(S.step&&!AUTO&&!G.players[0].out)await waitNext(p);
 }
+function waitNext(p){return new Promise((r,j)=>{pendNext={r,j};G.phase='next';ev({a:p.id,txt:`${p.name} has finished`,sub:'Tap Continue when you’re ready.',next:1})})}
 
-function humanTurn(p){return new Promise((r,j)=>{pendTurn={r,j};G.phase='draw';render();if(AUTO)autoHuman(p)})}
+function humanTurn(p){return new Promise((r,j)=>{pendTurn={r,j};G.phase='draw';last(p,'Your turn');ev({a:0,txt:'Your turn: draw a card',sub:'Tap Draw or the deck. Leaks and Asteroids hit as soon as they’re drawn.'});if(AUTO)autoHuman(p)})}
 function finishHuman(){const t=pendTurn;pendTurn=null;G.phase='wait';render();t&&t.r()}
 async function guard(fn){try{await fn()}catch(e){if(e!==ABORT)throw e}}
 async function onDraw(){
@@ -378,14 +529,15 @@ async function onDraw(){
  G.phase='busy';render();
  await drawFor(p);
  if(G.over||p.out)return finishHuman();
- G.phase='act';render();
+ G.phase='act';
+ if(G.ev?.a!==0||G.ev?.bad)ev({a:0,txt:'Play one action, or end your turn',sub:'Tap a bright card to play it. Faded cards can’t be played now.'});else render();
 }
-async function onEnd(){if(G.phase!=='act')return;G.pend=null;finishHuman()}
+async function onEnd(){if(G.phase!=='act')return;G.pend=null;if(!G.acts)last(G.players[0],'Kept your cards');finishHuman()}
 async function onCard(i){
  const p=G.players[0];
  if(G.phase!=='act'||!canPlay(p,p.hand[i]))return;
- if(C[p.hand[i].t].t){G.pend=G.pend===i?null:i;render();return}
- G.phase='busy';render();await play(p,i);G.phase='act';render();
+ if(C[p.hand[i].t].t){G.pend=G.pend===i?null:i;if(G.pend!=null)ev({a:0,txt:`Who gets the ${C[p.hand[i].t].n}?`,sub:'Tap a glowing rival at the top, or Cancel.',t:p.hand[i].t});else ev({a:0,txt:'Play one action, or end your turn',sub:'Tap a bright card to play it.'});return}
+ G.phase='busy';render();await play(p,i);G.phase='act';ev({a:0,txt:'Action played',sub:'End your turn to pass to the next astronaut.'});
 }
 async function onPod(id){
  const p=G.players[0];if(G.phase!=='act'||G.pend==null)return;
@@ -393,7 +545,7 @@ async function onPod(id){
  const i=G.pend;G.pend=null;G.phase='busy';render();
  await play(p,i,id);
  if(G.over)return finishHuman();
- G.phase='act';render();
+ G.phase='act';ev({a:0,txt:'Action played',sub:'End your turn to pass to the next astronaut.'});
 }
 async function autoHuman(p){
  await guard(async()=>{
@@ -418,11 +570,12 @@ async function loop(){
    if(p.human)await humanTurn(p);else await aiTurn(p);
    if(G.over)break;
    const me=G.players[0];
-   if(me.out&&!me.seen){me.seen=1;const k=await ask('Out of oxygen',`<p>You finished in place ${me.place} of 4.</p>`,['Watch the finish','New game']);if(k===1)return newGame();if(!AUTO)SPEED=.35}
+   if(me.out&&!me.seen){me.seen=1;const k=await ask('Out of oxygen',`<p>You finished in place ${me.place} of 4.</p>`,['Watch the finish','New game']);if(k===1)return newGame();if(!AUTO)SPEED=.4}
    advance();
   }
-  saved=null;render();
+  saved=null;
   const ranked=G.players.slice().sort((a,b)=>a.place-b.place),win=ranked[0];
+  ev({a:win.id,txt:win.human?'You survived!':`${win.name} survives`,sub:`${G.round} rounds. Open the menu for a new game.`});
   if(window.BG27_DONE)window.BG27_DONE(G);
   if(!AUTO){const k=await ask(win.human?'You survived!':`${win.name} survives`,`<ol>${ranked.map(p=>`<li>${who(p)}${p.human?'':' ('+p.style+')'}</li>`).join('')}</ol><p>${G.round} rounds.</p>`,['New game','Close']);if(k===0)newGame()}
  }catch(e){if(e!==ABORT)throw e}
@@ -440,68 +593,104 @@ function ask(title,body,btns){
 function closeDlg(){$('#ov').classList.remove('show')}
 $('#dlgk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!pendAsk)return;const a=pendAsk;pendAsk=null;closeDlg();a.r(+b.dataset.k)});
 
-function face(c,i,p,extra=''){
- const d=C[c.t],play=p&&G.phase==='act'&&canPlay(p,c),tag=i==null?'div':'button';
- return `<${tag} class="card ${p&&!play?'dim':''} ${G&&G.pend===i&&i!=null?'sel':''}" style="--cc:${d.c}${c.t==='alien'?';--fg:#1d1a05':''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}"`:''}><span class="ico">${ic(c.t)}</span><span class="cn">${d.n}</span><span class="cd">${d.d}</span>${extra}</${tag}>`;
+function face(c,i,p){
+ const d=C[c.t],playable=p&&G.phase==='act'&&canPlay(p,c),tag=i==null?'div':'button';
+ const why=p&&G.phase==='act'&&!playable?(d.k==='react'?'Auto':c.t==='tank'&&p.o2>=3?'Full':G.acts?'Used':''):'';
+ return `<${tag} class="card ${p&&G.phase==='act'&&!playable?'dim':''} ${p&&!playable?'np':''} ${G&&G.pend===i&&i!=null?'sel':''}" style="--cc:${d.c}${c.t==='alien'?';--fg:#1d1a05':''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}"`:''}>${why?`<span class="why">${why}</span>`:''}<span class="ico">${ic(c.t)}</span><span class="cn">${d.n}</span><span class="cd">${d.d}</span></${tag}>`;
 }
-function tanks(p){return `<div class="o2" aria-label="${p.o2} oxygen tanks">${[0,1,2].map(k=>`<i class="tank ${k<p.o2?'f':''}"></i>`).join('')}<b>${p.o2} O₂</b></div>`}
+const tanks=p=>`<span class="o2" aria-label="${p.o2} oxygen tanks">${[0,1,2].map(k=>`<i class="tank ${k<p.o2?'f':''}"></i>`).join('')}</span>`;
+let lastEvK=-1;const lastK={};
 function render(){
  if(!G)return;
  const me=G.players[0],cur=G.players[G.cur];
+ $('#round').textContent=G.over?'Game over':`Round ${G.round} · ${G.deck.length} cards to draw`;
  $('#opps').innerHTML=G.players.slice(1).map(p=>{
-  const tg=G.pend!=null&&!p.out&&G.phase==='act';
-  return `<button style="--pc:${p.col}" class="pod ${p===cur&&!G.over?'on':''} ${p.out?'out':''} ${tg?'tg':''}" data-p="${p.id}" ${tg?'':'tabindex="-1"'} aria-label="${p.name}">${av(p)}<div class="nm">${p.name} <small>${p.out?'out, place '+p.place:p.style}</small></div>${tanks(p)}<div class="tok"><span class="backs">${'<i></i>'.repeat(p.hand.length)}</span> ${p.hand.length} card${p.hand.length===1?'':'s'}</div></button>`;
+  const tg=G.pend!=null&&!p.out&&G.phase==='act',on=p===cur&&!G.over&&!p.out,L=p.last||{};
+  const fresh=lastK[p.id]!==L.k;lastK[p.id]=L.k;
+  return `<button style="--pc:${p.col}" class="pod ${on?'on':''} ${G.hl===p.id?'hl':''} ${p.out?'out':''} ${tg?'tg':''}" data-p="${p.id}" ${tg?'':'tabindex="-1"'} aria-label="${p.name}, ${p.o2} oxygen tanks, ${p.hand.length} cards. Last move: ${L.txt||''}">${av(p)}<div class="nm">${p.name}${on?'<span class="tag">Playing</span>':''}${G.hl===p.id?'<span class="tag" style="background:var(--red)">Targeted</span>':''}</div><div class="meta">${p.out?'Out · place '+p.place:tanks(p)+`<span>${p.hand.length} card${p.hand.length===1?'':'s'}</span>`}</div><div class="act ${L.bad?'bad':''} ${fresh&&L.k?'new':''}" style="--ac:${L.t?C[L.t].c:L.bad?'#ff4d5e':'var(--line)'}"><i></i><span>${L.txt||''}</span></div></button>`;
  }).join('');
- $('#deck').innerHTML=`<div class="back"><b>BG27</b></div><span class="n">${G.deck.length} to draw</span>`;
+ const canDraw=cur.human&&G.phase==='draw';
+ $('#deck').innerHTML=`<button class="back ${canDraw?'can':''}" id="deckb" ${canDraw?'':'tabindex="-1"'} aria-label="Draw pile, ${G.deck.length} cards"><b>BG27</b></button><span class="n">${G.deck.length} to draw</span>`;
  const dt=G.disc[G.disc.length-1];
  $('#disc').className='pile'+(dt?'':' empty');
  $('#disc').innerHTML=(dt?face(dt):'')+`<span class="n">Discard</span>`;
- const a=alive(),o2=a.reduce((s,p)=>s+p.o2,0);
- $('#stat').textContent=`Round ${G.round}. ${a.length} astronauts left with ${o2} oxygen tanks between them.${G.rebuilt?' Draw pile rebuilt '+G.rebuilt+'×.':''}`;
- let b='',sm='';
- if(G.over){const w=G.players.find(p=>p.place===1);b=w.human?'You survived':`${w.name} survives`;sm='Start a new game from the top bar.'}
- else if(cur.human){
-  b=G.phase==='draw'?'Your turn: draw a card':G.phase==='act'?(G.acts?'Action played':'Your turn: play one action'):'Resolving…';
-  sm=G.phase==='draw'?'Oxygen Leaks and Asteroids happen the moment you draw them.':G.phase==='act'?(G.pend!=null?'Pick an astronaut to target.':G.acts?'End your turn to pass.':'Play one card, or end your turn to save your hand.'):'';
- }else{b=`${cur.name} is playing`;sm=`${cur.style} astronaut`}
- $('#banner').innerHTML=`${b}<small>${sm}</small>`;
- $('#log').innerHTML=G.log.slice(0,14).map(l=>`<li class="${l.bad?'bad':''}">${l.s}</li>`).join('');
- $('#me').className=cur.human&&!G.over?'on':'';
- $('#mehd').innerHTML=`${av(me)}<div><div class="nm">You${me.out?' <small>out, place '+me.place+'</small>':''}</div>${tanks(me)}</div><div id="ctl">`+
-  (G.pend!=null?'<button class="btn" id="cancel">Cancel</button>':'')+
-  `<button class="btn ${G.phase==='draw'?'hot':''}" id="drawb" ${cur.human&&G.phase==='draw'?'':'disabled'}>Draw</button><button class="btn ${G.phase==='act'?'hot':''}" id="endb" ${cur.human&&G.phase==='act'?'':'disabled'}>End turn</button></div>`;
- const before={};if(!AUTO&&!CALM)for(const el of document.querySelectorAll('#hand [data-id]'))before[el.dataset.id]=el.getBoundingClientRect();
- $('#hand').innerHTML=me.hand.map((c,i)=>face(c,i,me)).join('')||'<p style="margin:0;color:var(--mute)">No cards in hand.</p>';
+ const E=G.ev||{txt:''},ea=E.a!=null?G.players[E.a]:null;
+ const evEl=$('#event');
+ evEl.className=E.bad?'bad':'';
+ evEl.innerHTML=`${ea?av(ea):''}<div class="tx"><b>${E.txt}</b>${E.sub?`<small>${E.sub}</small>`:''}${E.next?'<button class="btn hot" id="nextb">Continue</button>':''}${G.pend!=null?'<button class="btn" id="cancel">Cancel</button>':''}</div>${E.t?face({t:E.t}):''}`;
+ if(E.k!==lastEvK){lastEvK=E.k;if(!AUTO){evEl.classList.remove('anim');void evEl.offsetWidth;evEl.classList.add('anim')}}
+ $('#me').className=(cur.human&&!G.over?'on':'')+(G.hl===0?' hl':'');
+ $('#mehd').innerHTML=`${av(me)}<div class="who"><div class="nm">You${cur.human&&!G.over?'<span class="tag" style="--pc:var(--you)">Your turn</span>':''}</div><div class="meta">${me.out?'Out · place '+me.place:tanks(me)+`<span>${me.hand.length} card${me.hand.length===1?'':'s'}</span>`}</div></div><div id="ctl"><button class="btn ${canDraw?'hot go':''}" id="drawb" ${canDraw?'':'disabled'}>Draw</button><button class="btn ${cur.human&&G.phase==='act'?'hot':''} ${cur.human&&G.phase==='act'&&G.acts?'go':''}" id="endb" ${cur.human&&G.phase==='act'?'':'disabled'}>End turn</button></div>`;
+ const before={},hs=$('#hand').scrollLeft;if(animOn())for(const el of document.querySelectorAll('#hand [data-id]'))before[el.dataset.id]=el.getBoundingClientRect();
+ $('#hand').innerHTML=me.hand.map((c,i)=>face(c,i,me)).join('')||`<p class="empty">${me.out?'You are out of oxygen. Watch who survives.':'No cards in hand.'}</p>`;
+ $('#hand').scrollLeft=hs;
  for(const el of document.querySelectorAll('#hand [data-id]')){const bb=before[el.dataset.id];if(!bb)continue;const r=el.getBoundingClientRect(),dx=bb.left-r.left,dy=bb.top-r.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}
- $('#hint').textContent=me.out?'You are out of oxygen. Watch who survives.':'When you would lose a tank, you are asked whether to play a Shield.';
+ $('#loglist').innerHTML=G.log.map(l=>`<li class="${l.bad?'bad':''}">Round ${l.r}: ${l.s}</li>`).join('');
 }
 
-document.addEventListener('click',e=>{
- if(!G)return;
+function showView(v){for(const el of document.querySelectorAll('#menu [data-v]'))el.hidden=el.dataset.v!==v;$('#menu').scrollTop=0}
+function openMenu(v='main'){
+ const live=!!(G&&!G.over);
+ $('#resume').hidden=!live;$('#play').classList.toggle('hot',!live);
+ showView(v);$('#menu').classList.add('show');setPaused(true);
+}
+function closeMenu(){$('#menu').classList.remove('show');setPaused(false)}
+function applyTheme(){
+ const r=document.documentElement;
+ const day=S.theme==='day'||(S.theme==='auto'&&(r.dataset.theme?r.dataset.theme==='light':matchMedia('(prefers-color-scheme: light)').matches));
+ if(r.dataset.mode!==(day?'day':'night'))r.dataset.mode=day?'day':'night';
+ r.classList.toggle('noanim',!S.anim);
+}
+function saveS(){try{localStorage.setItem('bg27s',JSON.stringify(S))}catch(e){}applyTheme()}
+for(const el of document.querySelectorAll('input[name=theme]'))el.checked=el.value===S.theme;
+for(const el of document.querySelectorAll('input[name=speed]'))el.checked=el.value===S.speed;
+$('#st-step').checked=!!S.step;$('#st-anim').checked=!!S.anim;
+$('#menu').addEventListener('change',e=>{
  const t=e.target;
- if(t.closest('#newg'))return newGame();
- if(t.closest('#drawb'))return guard(onDraw);
+ if(t.name==='theme')S.theme=t.value;
+ if(t.name==='speed')S.speed=t.value;
+ if(t.id==='st-step')S.step=t.checked;
+ if(t.id==='st-anim')S.anim=t.checked;
+ saveS();
+});
+matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+applyTheme();
+$('#crew').innerHTML=PROF.map((p,id)=>av({...p,id})).join('');
+$('#gloss').innerHTML=Object.keys(C).map(k=>{const d=C[k];return `<div>${face({t:k})}<div><h4>${d.n} <span class="q">×${d.q}</span></h4><p><b>${d.d}</b> ${d.tip}</p><span class="when">${d.when}</span></div></div>`}).join('');
+$('#rivals').innerHTML=PROF.slice(1).map((p,i)=>`<div>${av({...p,id:i+1})}<b>${p.name}</b><span>${p.blurb}</span></div>`).join('');
+
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const go=t.closest('[data-go]');if(go)return showView(go.dataset.go);
+ if(t.closest('#menub'))return openMenu();
+ if(t.closest('#resume'))return closeMenu();
+ if(t.closest('#play')){closeMenu();return newGame()}
+ if(t.closest('#logb')){$('#logp').classList.add('show');return}
+ if(t.closest('#logx')){$('#logp').classList.remove('show');return}
+ if(!G)return;
+ if(t.closest('#drawb')||t.closest('#deckb'))return guard(onDraw);
  if(t.closest('#endb'))return guard(onEnd);
- if(t.closest('#cancel')){G.pend=null;return render()}
+ if(t.closest('#nextb')){const n=pendNext;pendNext=null;G.phase='wait';n&&n.r();return}
+ if(t.closest('#cancel')){G.pend=null;ev({a:0,txt:'Play one action, or end your turn',sub:'Tap a bright card to play it.'});return}
  const c=t.closest('#hand .card');if(c)return guard(()=>onCard(+c.dataset.i));
  const p=t.closest('.pod');if(p)return guard(()=>onPod(+p.dataset.p));
 });
-$('#pace').value=String(PACE);if(!$('#pace').value)$('#pace').value='1';
-$('#pace').addEventListener('change',e=>{PACE=+e.target.value;try{localStorage.setItem('bg27pace',PACE)}catch(x){}});
 document.addEventListener('keydown',e=>{
- if(!G||$('#ov').classList.contains('show')||e.target.closest('input,select'))return;
+ if(e.key==='Escape'){if($('#logp').classList.contains('show'))return $('#logp').classList.remove('show');if($('#menu').classList.contains('show')&&G&&!G.over)return closeMenu();if(G&&G.pend!=null){G.pend=null;render()}return}
+ if(!G||$('#ov').classList.contains('show')||$('#menu').classList.contains('show')||e.target.closest('input,select'))return;
  if(e.key==='d'&&G.phase==='draw')guard(onDraw);
  if(e.key==='e'&&G.phase==='act')guard(onEnd);
- if(e.key==='Escape'&&G.pend!=null){G.pend=null;render()}
 });
-
-$('#ref').innerHTML=Object.keys(C).map(k=>face({t:k},null,null,`<em>×${C[k].q}</em>`)).join('');
 
 window.claude?.hot?.snapshot?.(()=>saved?{G:saved}:{});
 function start(data){
- if(data&&data.G&&data.G.o2v&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');loop()}else newGame();
+ if(data&&data.G&&data.G.v===2&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
+ if(AUTO)return newGame();
+ openMenu();
 }
 window.BG27_NEW=newGame;
+if(window.BG27_SHOT)window.__bg={get G(){return G},render,ev,last,flash,ask,face,openMenu,closeMenu,showView,setPaused,newGame,S,applyTheme};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>

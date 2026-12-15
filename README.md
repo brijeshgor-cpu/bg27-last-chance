@@ -39,8 +39,17 @@ Shield cards are played immediately to prevent losing an oxygen tank. Players ca
 - **Mara** (cautious) scans the deck and plays safe.
 - **Kade** (wildcard) is unpredictable.
 
-An **AI speed** setting (Relaxed, Normal, Fast) is in the header.
+## Menu and settings
+
+The menu (top-left button) has **Resume**, **New game**, an illustrated **How to play** guide with a card glossary, and **Settings**:
+
+- **Theme:** Auto, Night or Day.
+- **Rival speed:** Slow, Normal or Fast.
+- **Pause after each rival:** waits for you to tap Continue between AI turns.
+- **Card animations:** on or off.
+
+Settings are saved in your browser.
 
 ## Hosting on GitHub Pages
 
-Settings → Pages → Deploy from a branch → `main` / root. The game is a single self-contained `index.html` (fonts load from Google Fonts).
+Settings → Pages → Deploy from a branch → `main` / root. The game is `index.html` plus the guide screenshots in `img/` (fonts load from Google Fonts).
