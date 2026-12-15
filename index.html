@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BG27 Last Chance</title>
-<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Play as many cards as you like, then draw to end your turn; survive oxygen leaks and asteroids, block with shields and send alien attacks at rivals until one astronaut still has oxygen. One-screen board with rivals on top, a live action panel in the middle and your hand of bright, minimalist coloured cards at the bottom, plus a menu with settings, night and day themes and an illustrated how-to-play guide. A take-that, last-one-standing card game similar to Exploding Kittens.">
+<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Play as many cards as you like, then draw to end your turn; survive oxygen leaks and asteroids, block with shields, send alien attacks and invasions at rivals, boost past the draw or warp the deck with black holes and gravity until one astronaut still has oxygen. One-screen board with rivals on top, a live action panel in the middle and your hand of bright, minimalist coloured cards at the bottom, plus a menu with settings, night and day themes and an illustrated how-to-play guide. A take-that, last-one-standing card game similar to Exploding Kittens.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -256,13 +256,13 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
   <ol>
    <li>Four players, each starting with three oxygen tanks and five safe cards.</li>
    <li>On your turn, play as many action cards as you like, or none.</li>
-   <li>Then draw one card. Drawing ends your turn.</li>
+   <li>Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).</li>
    <li>If you draw an Oxygen Leak or Asteroid, it happens immediately.</li>
    <li>Play passes to the next player.</li>
    <li>Lose all your oxygen tanks and you're out.</li>
    <li>The last player remaining wins!</li>
   </ol>
-  <p>Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one. The deck has 50 cards.</p>
+  <p>Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one. The deck has 66 cards.</p>
  </div>
 </div></div>
 
@@ -287,11 +287,16 @@ const C={
  leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:8,c:'#ff4d5e',when:'Happens when drawn',tip:'You can’t avoid drawing it, so keep a Shield in hand to survive it.'},
  tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:6,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
  shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:10,c:'#3b82f6',when:'Automatic prompt',tip:'Blocks a Leak, Asteroid or Alien Attack. You’re asked whether to use it when you would lose a tank.'},
- alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
+ alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
  radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:5,c:'#8b5cf6',when:'Your turn',tip:'Shows the next three cards; the left one is drawn next. Play it before you draw, then Shuffle if trouble is on top.'},
  shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:5,c:'#14b8a6',when:'Your turn',tip:'Best after Radar shows a Leak or Asteroid coming up.'},
  thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:6,c:'#f97316',when:'Your turn, pick a rival',tip:'Rivals with big hands are more likely to be holding Shields.'},
  asteroid:{n:'Asteroid',k:'threat',d:'Everyone loses 1 oxygen tank, including you.',q:4,c:'#ec4899',when:'Happens when drawn',tip:'Hits whoever drew it first, then everyone else in turn order.'},
+ rocket:{n:'Rocket Boost',k:'act',d:'End your turn without drawing a card.',q:4,c:'#06b6d4',when:'Your turn, ends it',tip:'Skip the draw entirely. Save it for when Radar shows trouble on top, or you\u2019re down to one tank.'},
+ blackhole:{n:'Black Hole',k:'act',d:'Everyone passes a random card to the player on their left.',q:3,c:'#4338ca',when:'Your turn',tip:'\u201cLeft\u201d is the next astronaut in turn order. Cards are picked at random, so it can steal your Shield too.'},
+ magnet:{n:'Space Magnet',k:'act',d:'Take a random card from the discard pile.',q:3,c:'#84cc16',fg:'#1a2e05',when:'Your turn',tip:'Pulls a random action card or Shield back into your hand. Threats in the discard pile are never picked.'},
+ invasion:{n:'Alien Invasion',k:'act',t:1,d:'Choose someone to draw two cards. Your turn ends.',q:3,c:'#c026d3',when:'Your turn, pick a rival, ends it',tip:'Your target draws two cards straight away and any threats hit them. You don\u2019t draw.'},
+ gravity:{n:'Gravity',k:'act',d:'Swap the top and bottom cards of the draw pile.',q:3,c:'#475569',when:'Your turn',tip:'Sends the next card to the bottom. Best when Radar shows a threat on top.'},
 };
 const I={
  leak:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>',
@@ -302,6 +307,11 @@ const I={
  shuffle:'<path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.97a4 4 0 0 1 3.3 1.7l.43.6M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>',
  thief:'<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
  asteroid:'<circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.94-15.98M13.6 2.1a10 10 0 0 0-9.94 15.98"/>',
+ rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+ blackhole:'<circle cx="12" cy="12" r="2"/><path d="M12 6a6 6 0 1 1-6 6"/><path d="M12 2a10 10 0 1 1-10 10"/><path d="M12 9a3 3 0 0 0-3 3"/>',
+ magnet:'<path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15M5 8l4 4M12 15l4 4"/>',
+ invasion:'<ellipse cx="12" cy="13" rx="10" ry="3.5"/><path d="M7 11.5a5 5 0 0 1 10 0M7 19l-1.5 3M17 19l1.5 3M12 17v5"/>',
+ gravity:'<path d="M8 3v18M4 17l4 4 4-4M16 21V3M12 7l4-4 4 4"/>',
 };
 const ic=t=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[t]}</svg>`;
 const PROF=[
@@ -372,7 +382,7 @@ function newGame(){
  if(pendTurn){pendTurn.j(ABORT);pendTurn=null}
  if(pendNext){pendNext.j(ABORT);pendNext=null}
  closeDlg();setPaused(false);
- G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:3,ev:null,hl:null};
+ G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:4,ev:null,hl:null};
  const safe=[];for(const k in C)if(C[k].k!=='threat')for(let i=0;i<C[k].q;i++)safe.push(k);
  shuffle(safe);
  G.players=PROF.map((p,id)=>({...p,id,o2:3,hand:safe.splice(0,5).map(card),out:0,place:0,know:{},last:{txt:'Waiting',k:0}}));
@@ -480,6 +490,29 @@ async function play(p,i,tid){
    else t3.forEach(x=>p.know[x.id]=x.t);
    break}
   case 'shuffle':shuffle(G.deck);log('The draw pile is shuffled.');break;
+  case 'rocket':G.endTurn=1;log(`${who(p)} fire${vs(p,'','s')} a Rocket Boost and skip${vs(p,'','s')} the draw.`);last(p,'Rocket Boost: skipped the draw','rocket');floatTx(p,'Boost!','#06b6d4');break;
+  case 'gravity':{if(G.deck.length>1){const n=G.deck.length-1;[G.deck[0],G.deck[n]]=[G.deck[n],G.deck[0]]}log('Gravity swaps the top and bottom cards of the draw pile.');break}
+  case 'magnet':{
+   const pool=G.disc.map((x,k)=>[x,k]).filter(([x])=>C[x.t].k!=='threat'&&x!==c);
+   if(!pool.length){log('The Space Magnet finds nothing useful.');ev({a:p.id,txt:'The magnet pulls nothing back',sub:'No action cards or Shields in the discard pile.',t:'magnet'});break}
+   const [x,k]=pool[rnd(pool.length)];G.disc.splice(k,1);render();
+   await fly(p.human?face(x):BACK,discR(),rectOf(seat(p)),{s1:.6});p.hand.push(x);
+   const m=p.human?`You pull ${C[x.t].n} from the discard pile`:`${p.name} pulls a card from the discard pile`;
+   log(m+'.');ev({a:p.id,txt:m,t:p.human?x.t:'magnet'});await sleep(500);break}
+  case 'blackhole':{
+   const a=alive(),picks=a.map(q=>q.hand.length?q.hand.splice(rnd(q.hand.length),1)[0]:null);render();
+   const me=G.players[0],mi=a.indexOf(me);
+   await Promise.all(a.map((q,k)=>picks[k]?fly(q.human||a[(k+1)%a.length].human?face(picks[k]):BACK,rectOf(seat(q)),rectOf(seat(a[(k+1)%a.length])),{s0:.5,s1:.5,ms:900}):null));
+   a.forEach((q,k)=>{if(picks[k])a[(k+1)%a.length].hand.push(picks[k])});
+   for(const q of a)if(q!==p)last(q,'Passed a card into the Black Hole','blackhole');
+   let sub='Every astronaut passed a random card to the next player.';
+   if(mi>=0){const gave=picks[mi],got=picks[(mi-1+a.length)%a.length];sub=`You gave ${gave?C[gave.t].n:'nothing'} and got ${got?C[got.t].n:'nothing'}.`}
+   log('Black Hole: every astronaut passes a random card to the left.');ev({a:p.id,txt:'Black Hole! Cards pass to the left',sub,t:'blackhole'});await sleep(900);break}
+  case 'invasion':{
+   G.endTurn=1;
+   log(`${who(tg)} must draw two cards.`,tg.human);
+   for(let k=0;k<2&&!tg.out&&!G.over;k++){ev({a:tg.id,txt:`${who(tg)} draw${vs(tg,'','s')} card ${k+1} of 2`,sub:`Alien Invasion from ${who(p)}.`,t:'invasion',bad:tg.human});await sleep(700);await drawFor(tg)}
+   break}
  }
  render();
 }
@@ -499,11 +532,20 @@ function aiPick(p,n=0){
  const tc=G.deck[G.deck.length-1],kt=tc&&p.know[tc.id],bad=kt&&C[kt].k==='threat';
  let i;
  if(p.o2<=2&&(i=has('tank'))>=0)return{i};
+ if(bad&&(i=has('invasion'))>=0&&p.style!=='cautious')return{i,t:aiTarget(p,'alien')};
+ if(bad&&(i=has('gravity'))>=0)return{i};
  if(bad&&(i=has('shuffle'))>=0)return{i};
+ if(bad&&(i=has('rocket'))>=0)return{i};
+ if(p.o2===1&&!p.hand.some(c=>c.t==='shield')&&(i=has('rocket'))>=0&&Math.random()<.6)return{i};
+ if(!p.hand.some(c=>c.t==='shield')&&G.disc.some(c=>c.t==='shield')&&(i=has('magnet'))>=0&&Math.random()<.6)return{i};
+ if(p.hand.length<=2&&(i=has('blackhole'))>=0&&Math.random()<.4*f)return{i};
  if(Math.random()<p.agg*f&&(i=has('alien'))>=0)return{i,t:aiTarget(p,'alien')};
  if(!kt&&(i=has('radar'))>=0&&Math.random()<(p.style==='cautious'?.6:.25))return{i};
  if(Math.random()<p.agg*f&&(i=has('thief'))>=0)return{i,t:aiTarget(p,'thief')};
  if(p.style==='wildcard'&&(i=has('shuffle'))>=0&&Math.random()<.25*f)return{i};
+ if((i=has('magnet'))>=0&&Math.random()<.2*f)return{i};
+ if(p.style==='wildcard'&&(i=has('blackhole'))>=0&&Math.random()<.2*f)return{i};
+ if(Math.random()<p.agg*f*.4&&(i=has('invasion'))>=0)return{i,t:aiTarget(p,'alien')};
  return null;
 }
 async function aiTurn(p){
@@ -514,8 +556,10 @@ async function aiTurn(p){
  while(!G.over&&!p.out&&n<6&&(m=aiPick(p,n))){
   if(n)await sleep(800);
   await play(p,m.i,m.t?m.t.id:null);n++;
+  if(G.endTurn)break;
  }
  if(G.over||p.out)return;
+ if(G.endTurn){ev({a:p.id,txt:`${p.name}’s turn ends without drawing`,sub:`Played ${n} card${n>1?'s':''} this turn.`});await sleep(1300);if(S.step&&!AUTO&&!G.players[0].out)await waitNext(p);return}
  if(!n){last(p,'Played no cards');log(`${p.name} plays no cards.`)}
  ev({a:p.id,txt:`${p.name} draws to end their turn`,sub:n?`Played ${n} card${n>1?'s':''} this turn.`:'No cards played this turn.'});
  await sleep(1200);
@@ -537,25 +581,26 @@ async function onDraw(){
  if(!G.over&&!p.out)await sleep(900);
  finishHuman();
 }
+async function endEarly(){if(!G.over){ev({a:0,txt:'Your turn ends without drawing',sub:'Passing to the next astronaut.'});await sleep(900)}finishHuman()}
 async function onCard(i){
  const p=G.players[0];
  if(G.phase!=='act'||!canPlay(p,p.hand[i]))return;
  if(C[p.hand[i].t].t){G.pend=G.pend===i?null:i;if(G.pend!=null)ev({a:0,txt:`Who gets the ${C[p.hand[i].t].n}?`,sub:'Tap a glowing rival at the top, or Cancel.',t:p.hand[i].t});else ev({a:0,txt:'Play cards, then draw',sub:'Tap a bright card to play it, or Draw to end your turn.'});return}
- G.phase='busy';render();await play(p,i);G.phase='act';ev({a:0,txt:'Play another card, or draw',sub:'Drawing a card ends your turn.'});
+ G.phase='busy';render();await play(p,i);if(G.over||G.endTurn)return endEarly();G.phase='act';ev({a:0,txt:'Play another card, or draw',sub:'Drawing a card ends your turn.'});
 }
 async function onPod(id){
  const p=G.players[0];if(G.phase!=='act'||G.pend==null)return;
  const tg=G.players[id];if(!tg||tg.out||tg.human)return;
  const i=G.pend;G.pend=null;G.phase='busy';render();
  await play(p,i,id);
- if(G.over)return finishHuman();
+ if(G.over||G.endTurn)return endEarly();
  G.phase='act';ev({a:0,txt:'Play another card, or draw',sub:'Drawing a card ends your turn.'});
 }
 async function autoHuman(p){
  await guard(async()=>{
   p.agg=.6;p.style='wildcard';
   let n=0,m;
-  while(n<6&&(m=aiPick(p,n))){G.phase='busy';await play(p,m.i,m.t?m.t.id:null);if(G.over)return finishHuman();G.phase='act';n++}
+  while(n<6&&(m=aiPick(p,n))){G.phase='busy';await play(p,m.i,m.t?m.t.id:null);if(G.over||G.endTurn)return finishHuman();G.phase='act';n++}
   await onDraw();
  });
 }
@@ -570,7 +615,7 @@ async function loop(){
   while(!G.over){
    saved=JSON.parse(JSON.stringify(G));
    const p=G.players[G.cur];
-   G.acts=0;
+   G.acts=0;G.endTurn=0;
    if(p.human)await humanTurn(p);else await aiTurn(p);
    if(G.over)break;
    const me=G.players[0];
@@ -600,7 +645,7 @@ $('#dlgk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(
 function face(c,i,p){
  const d=C[c.t],playable=p&&G.phase==='act'&&canPlay(p,c),tag=i==null?'div':'button';
  const why=p&&G.phase==='act'&&!playable?(d.k==='react'?'Auto':c.t==='tank'&&p.o2>=3?'Full':''):'';
- return `<${tag} class="card ${p&&G.phase==='act'&&!playable?'dim':''} ${p&&!playable?'np':''} ${G&&G.pend===i&&i!=null?'sel':''}" style="--cc:${d.c}${c.t==='alien'?';--fg:#1d1a05':''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}"`:''}>${why?`<span class="why">${why}</span>`:''}<span class="ico">${ic(c.t)}</span><span class="cn">${d.n}</span><span class="cd">${d.d}</span></${tag}>`;
+ return `<${tag} class="card ${p&&G.phase==='act'&&!playable?'dim':''} ${p&&!playable?'np':''} ${G&&G.pend===i&&i!=null?'sel':''}" style="--cc:${d.c}${d.fg?';--fg:'+d.fg:''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}"`:''}>${why?`<span class="why">${why}</span>`:''}<span class="ico">${ic(c.t)}</span><span class="cn">${d.n}</span><span class="cd">${d.d}</span></${tag}>`;
 }
 const tanks=p=>`<span class="o2" aria-label="${p.o2} oxygen tanks">${[0,1,2].map(k=>`<i class="tank ${k<p.o2?'f':''}"></i>`).join('')}</span>`;
 let lastEvK=-1;const lastK={};
@@ -661,7 +706,7 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change',applyTheme
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 applyTheme();
 $('#crew').innerHTML=PROF.map((p,id)=>av({...p,id})).join('');
-$('#gloss').innerHTML=Object.keys(C).map(k=>{const d=C[k];return `<div>${face({t:k})}<div><h4>${d.n} <span class="q">×${d.q}</span></h4><p><b>${d.d}</b> ${d.tip}</p><span class="when">${d.when}</span></div></div>`}).join('');
+$('#gloss').innerHTML=Object.keys(C).sort((x,y)=>['act','react','threat'].indexOf(C[x].k)-['act','react','threat'].indexOf(C[y].k)).map(k=>{const d=C[k];return `<div>${face({t:k})}<div><h4>${d.n} <span class="q">×${d.q}</span></h4><p><b>${d.d}</b> ${d.tip}</p><span class="when">${d.when}</span></div></div>`}).join('');
 $('#rivals').innerHTML=PROF.slice(1).map((p,i)=>`<div>${av({...p,id:i+1})}<b>${p.name}</b><span>${p.blurb}</span></div>`).join('');
 
 document.addEventListener('click',e=>{
@@ -687,7 +732,7 @@ document.addEventListener('keydown',e=>{
 
 window.claude?.hot?.snapshot?.(()=>saved?{G:saved}:{});
 function start(data){
- if(data&&data.G&&data.G.v===3&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
+ if(data&&data.G&&data.G.v===4&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
  if(AUTO)return newGame();
  openMenu();
 }
