@@ -11,10 +11,10 @@ Four astronauts are trapped aboard a damaged spaceship. Each astronaut starts wi
 ## Rules
 
 1. Four players, each starting with three oxygen tanks and five safe cards.
-2. Draw one card on your turn.
-3. If you draw an Oxygen Leak or Asteroid, it happens immediately.
-4. Play one action card if you wish.
-5. Pass to the next player.
+2. On your turn, play as many action cards as you like, or none.
+3. Then draw one card. Drawing ends your turn.
+4. If you draw an Oxygen Leak or Asteroid, it happens immediately.
+5. Play passes to the next player.
 6. Lose all your oxygen tanks and you're out.
 7. The last player remaining wins.
 
