@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BG27 Last Chance</title>
+<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Draw a card each turn, survive oxygen leaks and asteroids, block with shields and send alien attacks at rivals until one astronaut still has oxygen. Dark starfield with solid, brightly coloured minimalist cards in red, green, blue, yellow, violet, teal, orange and pink. A take-that, last-one-standing card game similar to Exploding Kittens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070d;--pan:#12121b;--pan2:#1b1b27;--line:#262634;--ink:#f3f3f7;--mute:#9b9bb0;--o2:#6fd38a;--red:#e57373;--you:#4f7dff;--sh:0 10px 30px #0008}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 68% 9%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 86% 34%,#fff7 50%,transparent),radial-gradient(1px 1px at 32% 52%,#fff5 50%,transparent),radial-gradient(1px 1px at 52% 78%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 8% 72%,#fff5 50%,transparent),radial-gradient(1px 1px at 92% 88%,#fff6 50%,transparent),radial-gradient(60% 40% at 85% 0%,#4f7dff22,transparent),radial-gradient(50% 40% at 0% 100%,#e07ab81a,transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:22px 0 8px}
+header h1{font-size:clamp(28px,4.2vw,42px);font-weight:800}
+header h1 span{display:block;font-size:.5em;font-weight:700;color:var(--o2);margin-top:6px;letter-spacing:0}
+header p{margin:0;color:var(--mute);flex:1 1 220px}
+.btn{min-height:44px;padding:0 20px;border-radius:99px;border:0;background:var(--pan2);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn.hot{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.3;cursor:default}
+:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+.speed{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.speed select{font:600 16px 'Plus Jakarta Sans',sans-serif;min-height:44px;border-radius:99px;border:0;background:var(--pan2);color:var(--ink);padding:0 14px}
+main{padding-block:16px 32px}
+#opps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pod{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;background:var(--pan);border:0;border-radius:22px;padding:14px 16px;cursor:default;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.pod.on{box-shadow:inset 0 0 0 2px var(--pc),0 0 24px -6px var(--pc)}
+.pod.tg{cursor:pointer;box-shadow:inset 0 0 0 2px #f0c24b,0 0 26px -4px #f0c24b;animation:pulse .9s infinite alternate}
+.pod.out{opacity:.3;filter:grayscale(1)}
+.pod.hit,#me.hit{animation:hit .5s}
+@keyframes pulse{to{box-shadow:inset 0 0 0 2px #f0c24b,0 0 34px 0 #f0c24b}}
+@keyframes hit{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.av{width:56px;height:56px;grid-row:span 3}
+.nm{font-family:Sora,sans-serif;font-weight:700;font-size:18px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.nm small{font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;color:var(--mute);font-size:13px}
+.o2{display:flex;gap:6px;align-items:center}
+.tank{width:13px;height:24px;border-radius:6px 6px 4px 4px;border:2px solid var(--line);position:relative;background:transparent}
+.tank::before{content:'';position:absolute;left:2px;right:2px;top:-6px;height:4px;border-radius:2px 2px 0 0;background:var(--line)}
+.tank.f{border-color:var(--o2);background:linear-gradient(#6fd38a,#3fae65)}
+.tank.f::before{background:var(--o2)}
+.o2 b{font-size:13px;color:var(--mute);font-weight:600;margin-left:4px}
+.tok{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);align-items:center;min-height:22px}
+.backs{display:inline-flex}
+.backs i{width:10px;height:15px;border-radius:3px;background:var(--pc);border:1.5px solid var(--pan);margin-right:-4px}
+#mid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:12px}
+#table{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:20px;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:18px;align-items:center}
+.pile{position:relative;width:96px;height:132px}
+.gback,.pile .back{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 30% 25%,#ffffff22 0 2px,transparent 3px),radial-gradient(circle at 70% 70%,#ffffff22 0 1.5px,transparent 2.5px),radial-gradient(120% 90% at 20% 0%,#4f7dff,#1b1b4a 60%,#0d0d1f);display:grid;place-items:center;box-shadow:var(--sh),inset 0 0 0 1.5px #8fa8ff66}
+.gback{position:relative}
+.gback b,.pile .back b{font-family:Sora,sans-serif;font-weight:800;font-size:22px;color:#fff;letter-spacing:.02em}
+.pile .n{position:absolute;bottom:-24px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.pile .card{position:absolute;inset:0;width:100%;min-height:0;cursor:default}.pile .card .cd{display:none}
+.pile.empty{border:2px dashed var(--line);border-radius:16px}
+.info h3{font-size:18px}
+.info p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+#banner{grid-column:1/-1;font-family:Sora,sans-serif;font-weight:700;font-size:24px;line-height:1.15;padding-top:14px;border-top:1px solid var(--line);margin-top:6px}
+#banner small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:14px;color:var(--mute);margin-top:4px}
+#log{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line);border-radius:24px;padding:14px 20px;margin:0;list-style:none;font-size:14px;max-height:262px;overflow:auto}
+#log li{padding:6px 0;color:var(--mute);display:flex;gap:10px;align-items:baseline}
+#log li::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--line);transform:translateY(-1px)}
+#log li:first-child{color:var(--ink);font-weight:600}
+#log li.bad::before{background:var(--red)}
+#log li.bad{color:#f0a0a0}
+#me{--pc:var(--you);margin-top:12px;background:var(--pan);border-radius:24px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+#me.on{box-shadow:inset 0 0 0 2px var(--you),0 0 30px -8px var(--you)}
+#mehd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+#mehd .av{width:48px;height:48px}
+#mehd .nm{font-size:22px}
+#ctl{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#hand{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.card{--cc:#999;--fg:#fff;width:126px;min-height:176px;border-radius:20px;border:0;background:linear-gradient(155deg,var(--cc),color-mix(in srgb,var(--cc) 72%,#000));color:var(--fg);padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;box-shadow:0 10px 24px -10px var(--cc),inset 0 1px 0 #ffffff40;cursor:pointer;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,opacity .28s,filter .28s}
+.card::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;right:-50px;top:-50px;background:#ffffff1f;pointer-events:none}
+.card .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#ffffff33;margin-bottom:auto}
+.card svg{width:24px;height:24px;stroke:var(--fg)}
+.card .cn{font-family:Sora,sans-serif;font-weight:700;font-size:15px;line-height:1.15;margin-top:14px}
+.card .cd{font-size:13px;line-height:1.3;opacity:.88}
+.card:hover:not(.dim){transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 34px -10px var(--cc),inset 0 1px 0 #ffffff40}
+.card.sel{transform:translateY(-10px);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--cc),0 18px 34px -8px var(--cc)}
+.card.dim{opacity:.55;cursor:default}
+#hint{margin:12px 0 0;color:var(--mute);font-size:14px}
+#ov{position:fixed;inset:0;background:#000a;backdrop-filter:blur(6px);display:none;place-items:center;padding:16px;z-index:9}
+#ov.show{display:grid}
+#dlg{background:var(--pan);box-shadow:inset 0 0 0 1px var(--line),0 30px 80px #000;border-radius:28px;padding:24px;max-width:460px;width:100%}
+#dlg h2{font-size:28px;margin-bottom:8px}
+#dlg .body{color:var(--mute)}
+#dlg .body .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#dlg .body .card{width:112px;min-height:160px;cursor:default}
+#dlg .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#dlg ol{padding-left:22px;color:var(--ink);font-weight:600}
+#flash{position:fixed;inset:0;display:none;opacity:0;transition:opacity .3s ease;place-items:center;align-content:center;gap:14px;pointer-events:none;z-index:8;background:#0009}
+#flash.show{display:grid}#flash.in{opacity:1}
+#flash .card{width:190px;min-height:260px;padding:18px;animation:pop .5s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 60px -6px var(--cc)}
+#flash .card .cn{font-size:22px}#flash .card .ico{width:64px;height:64px;border-radius:20px}#flash .card svg{width:36px;height:36px}#flash .card .cd{font-size:16px}
+#flash p{margin:0;font-family:Sora,sans-serif;font-weight:800;font-size:22px;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.ghost{position:fixed;left:0;top:0;z-index:7;pointer-events:none;will-change:transform,opacity}
+.ghost>*{width:100%!important;height:100%!important;min-height:0!important;margin:0}
+.ghost .card .cd{display:none}
+#rules{padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line);margin-top:12px}
+#rules h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+#rules h3{font-size:22px;margin:0 0 12px}
+.lead{font-size:18px;color:#d9d9e4;max-width:60ch;margin:12px 0 0}
+.rcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;margin-top:32px}
+.rcols ol{margin:0;padding-left:22px}.rcols li{margin-bottom:6px}
+.rcols .note{color:var(--mute)}
+#ref{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#ref .card{width:auto;min-height:200px;cursor:default}
+#ref .card em{position:absolute;right:12px;top:12px;font-style:normal;font-size:14px;font-weight:800;z-index:1}
+footer{color:var(--mute);font-size:14px;padding-block:20px;border-top:1px solid var(--line)}
+@media(max-width:860px){#mid,.rcols{grid-template-columns:minmax(0,1fr)}#opps{grid-template-columns:minmax(0,1fr)}.pod{grid-template-columns:44px minmax(0,1fr);padding:12px 14px}.pod .av{width:44px;height:44px}}
+@media(max-width:560px){#table{grid-template-columns:auto auto}.info{grid-column:1/-1;margin-top:18px}#hand{gap:8px}#hand .card{width:calc(33.3% - 6px);min-height:160px;padding:10px}#hand .card .cn{font-size:14px}#ref{grid-template-columns:repeat(2,minmax(0,1fr))}#ctl{margin-left:0;width:100%}#ctl .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1>BG27 Last Chance<span>Lost in Space</span></h1>
+<p>Don't run out of oxygen! Four astronauts, one damaged ship. The last astronaut with oxygen wins.</p>
+<label class="speed" for="pace">AI speed <select id="pace"><option value="1.6">Relaxed</option><option value="1" selected>Normal</option><option value="0.55">Fast</option></select></label>
+<button class="btn hot" id="newg">New game</button>
+<a class="btn" href="#rules" style="display:inline-grid;place-items:center;text-decoration:none;color:var(--ink)">Rules</a>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section id="opps" aria-label="Opponents"></section>
+<div id="mid">
+  <section id="table" aria-label="Table">
+    <div class="pile" id="deck"></div>
+    <div class="pile" id="disc"></div>
+    <div class="info"><h3>Ship status</h3><p id="stat"></p></div>
+    <div id="banner"></div>
+  </section>
+  <ul id="log" aria-live="polite"></ul>
+</div>
+<section id="me" aria-label="Your astronaut">
+  <div id="mehd"></div>
+  <div id="hand"></div>
+  <p id="hint"></p>
+</section>
+</div></main>
+
+<section id="rules" class="band"><div class="wrap">
+<h2>How to play</h2>
+<p class="lead">Four astronauts are trapped aboard a damaged spaceship. Each astronaut starts with three oxygen tanks. The last astronaut with oxygen wins.</p>
+<div class="rcols">
+<div>
+<h3>Simple rules</h3>
+<ol>
+<li>Four players, each starting with three oxygen tanks and five safe cards.</li>
+<li>Draw one card on your turn.</li>
+<li>If you draw an Oxygen Leak or Asteroid, it happens immediately.</li>
+<li>Play one action card if you wish.</li>
+<li>Pass to the next player.</li>
+<li>Lose all your oxygen tanks and you're out.</li>
+<li>The last player remaining wins!</li>
+</ol>
+<p class="note">Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one.</p>
+</div>
+<div>
+<h3>The cards</h3>
+<div id="ref"></div>
+</div>
+</div>
+</div></section>
+<footer class="band"><div class="wrap">BG27 Last Chance: Lost in Space. Rivals: Vex attacks the leader, Mara plays safe, Kade is unpredictable.</div></footer>
+
+<div id="flash"></div>
+<div id="ov"><div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><h2 id="dlgt"></h2><div class="body" id="dlgb"></div><div class="bt" id="dlgk"></div></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const AUTO=!!window.BG27_AUTO;
+let SPEED=AUTO?0:1,PACE=1;try{PACE=+localStorage.getItem('bg27pace')||1}catch(e){}
+const CALM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C={
+ leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:8,c:'#ff4d5e'},
+ tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:6,c:'#22c55e'},
+ shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:10,c:'#3b82f6'},
+ alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15'},
+ radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:5,c:'#8b5cf6'},
+ shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:5,c:'#14b8a6'},
+ thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:6,c:'#f97316'},
+ asteroid:{n:'Asteroid',k:'threat',d:'Everyone loses 1 oxygen tank, including you.',q:4,c:'#ec4899'},
+};
+const I={
+ leak:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+ tank:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 11v2M10 11v2M14 11v2"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
+ alien:'<path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>',
+ radar:'<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62A10 10 0 1 0 21.31 8.35M16.24 7.76A6 6 0 1 0 8.23 16.67M12 18h.01M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>',
+ shuffle:'<path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.97a4 4 0 0 1 3.3 1.7l.43.6M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>',
+ thief:'<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+ asteroid:'<circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.94-15.98M13.6 2.1a10 10 0 0 0-9.94 15.98"/>',
+};
+const ic=t=>`<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[t]}</svg>`;
+const PROF=[
+ {name:'You',human:1,col:'#4f7dff',style:'commander'},
+ {name:'Vex',col:'#ff5d5d',style:'aggressive',agg:.85},
+ {name:'Mara',col:'#2dd4bf',style:'cautious',agg:.4},
+ {name:'Kade',col:'#f5b83d',style:'wildcard',agg:.6},
+];
+function av(p){
+ const v=p.id,ant=v===1?'<path d="M32 8V2" stroke="#e8e8f0" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="2.5" r="2.5" fill="'+p.col+'"/>':v===3?'<rect x="44" y="12" width="6" height="10" rx="2" fill="#c9c9d6"/>':'';
+ return `<svg class="av" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${p.col}" opacity=".18"/><path d="M12 64c1-11 9-16 20-16s19 5 20 16z" fill="#e8e8f0"/><rect x="26" y="50" width="12" height="7" rx="2" fill="${p.col}"/>${ant}<circle cx="32" cy="29" r="19" fill="#e8e8f0"/><path d="M32 10a19 19 0 0 1 0 38a14 19 0 0 0 0-38z" fill="#0000001a"/><rect x="18" y="19" width="28" height="19" rx="9.5" fill="${p.col}"/><rect x="20.5" y="21.5" width="23" height="14" rx="7" fill="#0b0b18"/><path d="M24 25.5c1.5-1.6 3.5-2 5.5-2" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round" fill="none"/>${v===2?'<circle cx="12.5" cy="29" r="3" fill="'+p.col+'"/><circle cx="51.5" cy="29" r="3" fill="'+p.col+'"/>':''}</svg>`;
+}
+
+let G=null,saved=null,pendAsk=null,pendTurn=null;
+const ABORT='abort';
+const sleep=ms=>{const g=G;return new Promise((r,j)=>setTimeout(()=>G===g?r():j(ABORT),ms*SPEED*PACE))};
+const rnd=n=>Math.random()*n|0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const card=t=>({id:++G.u,t});
+const alive=()=>G.players.filter(p=>!p.out);
+const who=p=>p.human?'You':p.name;
+const vs=(p,a,b)=>p.human?a:b;
+const rectOf=el=>el?el.getBoundingClientRect():null;
+const seat=p=>p.human?$('#mehd .av'):document.querySelector(`.pod[data-p="${p.id}"] .av`);
+const BACK='<div class="gback"><b>BG27</b></div>';
+
+async function fly(html,fr,tr,o={}){
+ if(AUTO||CALM||!fr||!tr||!SPEED)return;
+ const w=o.w||96,h=o.h||132,g=document.createElement('div');
+ g.className='ghost';g.style.width=w+'px';g.style.height=h+'px';g.innerHTML=html;document.body.appendChild(g);
+ const c=r=>[r.left+r.width/2-w/2,r.top+r.height/2-h/2],[x0,y0]=c(fr),[x1,y1]=c(tr),s0=o.s0??1,s1=o.s1??1,r0=o.r??-8;
+ const a=g.animate([{transform:`translate(${x0}px,${y0}px) scale(${s0}) rotate(${r0}deg)`,opacity:o.o0??1},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-40}px) scale(${(s0+s1)/2*1.06}) rotate(${r0/3}deg)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(${s1}) rotate(0deg)`,opacity:o.o1??1}],{duration:(o.ms||650)*SPEED*Math.min(PACE,1.3),easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+ try{await a.finished}catch(e){}
+ g.remove();
+}
+async function flash(c,p,label){
+ if(AUTO)return;
+ const f=$('#flash');
+ f.innerHTML=face(c)+`<p>${label||vs(p,'You drew it',p.name+' drew it')}</p>`;
+ f.classList.add('show');void f.offsetWidth;f.classList.add('in');
+ try{await sleep(1300)}finally{f.classList.remove('in');setTimeout(()=>{if(!f.classList.contains('in'))f.classList.remove('show')},300)}
+}
+function shake(p){
+ if(AUTO)return;
+ const el=p.human?$('#me'):document.querySelector(`.pod[data-p="${p.id}"]`);
+ if(el){el.classList.remove('hit');void el.offsetWidth;el.classList.add('hit')}
+}
+
+function newGame(){
+ if(pendAsk){pendAsk.j(ABORT);pendAsk=null}
+ if(pendTurn){pendTurn.j(ABORT);pendTurn=null}
+ closeDlg();
+ G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,o2v:1};
+ const safe=[];for(const k in C)if(C[k].k!=='threat')for(let i=0;i<C[k].q;i++)safe.push(k);
+ shuffle(safe);
+ G.players=PROF.map((p,id)=>({...p,id,o2:3,hand:safe.splice(0,5).map(card),out:0,place:0,know:{}}));
+ G.deck=safe.map(card);
+ for(const k in C)if(C[k].k==='threat')for(let i=0;i<C[k].q;i++)G.deck.push(card(k));
+ shuffle(G.deck);
+ G.cur=rnd(4);
+ log(`Hull alarms are sounding. ${who(G.players[G.cur])} ${G.cur?'goes':'go'} first.`);
+ SPEED=AUTO?0:1;
+ loop();
+}
+function log(s,bad){G.log.unshift({s,bad});G.log.length=Math.min(G.log.length,40)}
+function topCard(){
+ if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[];G.rebuilt++;log('The draw pile is empty. Discards are shuffled into a new one.',1)}
+ return G.deck.pop();
+}
+
+async function drawFor(p){
+ const c=topCard(),d=C[c.t];
+ if(d.k!=='threat'){
+  p.hand.push(c);log(vs(p,`You draw ${d.n}.`,`${p.name} draws a card.`));
+  if(p.human){render();const el=document.querySelector(`#hand [data-id="${c.id}"]`);if(el){el.style.opacity='0';const r=rectOf(el);await fly(face(c),rectOf($('#deck')),r,{w:r.width,h:r.height,s0:96/r.width});el.style.opacity=''}}
+  else{const t=rectOf(seat(p));render();await fly(BACK,rectOf($('#deck')),t,{s1:.45,o1:.2})}
+  render();return;
+ }
+ await fly(BACK,rectOf($('#deck')),{left:innerWidth/2,top:innerHeight/2,width:0,height:0},{s1:1.3,ms:450});
+ log(`${who(p)} draw${vs(p,'','s')} an ${d.n}!`,1);render();
+ await flash(c,p);
+ G.disc.push(c);render();
+ if(c.t==='leak')await hurt(p,'Oxygen Leak');
+ else{
+  const n=G.players.length;
+  for(let k=0;k<n&&!G.over;k++){const q=G.players[(p.id+k)%n];if(!q.out){await hurt(q,'Asteroid');if(!q.out)await sleep(250)}}
+ }
+}
+
+async function hurt(p,cause,from){
+ if(p.out||G.over)return;
+ const i=p.hand.findIndex(h=>h.t==='shield');
+ if(i>=0){
+  const use=p.human?(await ask(cause+'!',`<p>${from?from.name+' sends an Alien Attack at you. ':''}Play a Shield to keep your oxygen tank? You have ${p.hand.filter(h=>h.t==='shield').length}.</p>`,['Play Shield','Lose a tank']))===0:true;
+  if(use){
+   const s=p.hand.splice(i,1)[0];G.disc.push(s);
+   log(`${who(p)} block${vs(p,'','s')} the ${cause} with a Shield.`);render();
+   if(!p.human&&!AUTO)await fly(face(s),rectOf(seat(p)),rectOf($('#disc')),{s0:.45,ms:500});
+   return;
+  }
+ }
+ p.o2--;shake(p);log(`${who(p)} lose${vs(p,'','s')} an oxygen tank to the ${cause}.`,1);render();
+ if(p.o2<=0)eliminate(p);
+}
+function eliminate(p){
+ p.out=1;p.o2=0;G.disc.push(...p.hand);p.hand=[];
+ const a=alive();p.place=a.length+1;
+ log(`${who(p)} ${vs(p,'are','is')} out of oxygen.`,1);
+ if(a.length===1){a[0].place=1;G.over=1;log(`${who(a[0])} ${vs(a[0],'are','is')} the last astronaut breathing.`)}
+ render();
+}
+
+function canPlay(p,c){
+ const d=C[c.t];
+ if(d.k!=='act'||G.acts>=1)return false;
+ if(c.t==='tank'&&p.o2>=3)return false;
+ return true;
+}
+async function play(p,i,tid){
+ const src=rectOf(p.human?document.querySelector(`#hand [data-id="${p.hand[i].id}"]`):seat(p));
+ const c=p.hand.splice(i,1)[0],d=C[c.t],tg=tid!=null?G.players[tid]:null;
+ G.acts++;
+ log(`${who(p)} play${vs(p,'','s')} ${d.n}${tg?' on '+vs(tg,'you',tg.name):''}.`);render();
+ await fly(face(c),src,rectOf(tg?seat(tg):$('#disc')),{s0:p.human?1:.45,s1:tg?.6:1,ms:p.human?600:800});
+ G.disc.push(c);render();
+ await sleep(p.human?250:600);
+ switch(c.t){
+  case 'tank':p.o2=Math.min(3,p.o2+1);log(`${who(p)} refill${vs(p,'','s')} a tank.`);break;
+  case 'alien':await hurt(tg,'Alien Attack',p);break;
+  case 'thief':{
+   if(!tg.hand.length){log(`${who(tg)} ${vs(tg,'have','has')} nothing to steal.`);break}
+   const x=tg.hand.splice(rnd(tg.hand.length),1)[0];render();
+   await fly(p.human?face(x):BACK,rectOf(seat(tg)),rectOf(seat(p)),{s0:.5,s1:.6});p.hand.push(x);
+   log(p.human?`You steal ${C[x.t].n} from ${tg.name}.`:tg.human?`${p.name} steals your ${C[x.t].n}.`:`${p.name} steals a card from ${tg.name}.`,tg.human);break}
+  case 'radar':{
+   const t3=G.deck.slice(-3).reverse();
+   if(p.human)await ask('Radar: next three cards',`<p>${t3.length?'Left is the next card to be drawn.':'The draw pile is empty.'}</p><div class="row">${t3.map(x=>face(x)).join('')}</div>`,['Got it']);
+   else t3.forEach(x=>p.know[x.id]=x.t);
+   break}
+  case 'shuffle':shuffle(G.deck);log('The draw pile is shuffled.');break;
+ }
+ render();
+}
+
+function rivalsOf(p){return alive().filter(x=>x!==p)}
+function aiTarget(p,why){
+ const r=rivalsOf(p);
+ if(why==='thief')return r.slice().sort((a,b)=>b.hand.length-a.hand.length)[0];
+ const weak=r.filter(x=>x.o2===1&&!x.hand.length);
+ if(weak.length)return weak[0];
+ if(p.style==='aggressive'||p.style==='cautious')return r.slice().sort((a,b)=>b.o2-a.o2||b.human-a.human)[0];
+ return r[rnd(r.length)];
+}
+function aiPick(p){
+ const has=t=>p.hand.findIndex(c=>c.t===t&&canPlay(p,c));
+ const tc=G.deck[G.deck.length-1],kt=tc&&p.know[tc.id],bad=kt&&C[kt].k==='threat';
+ let i;
+ if(p.o2<=2&&(i=has('tank'))>=0)return{i};
+ if(bad&&(i=has('shuffle'))>=0)return{i};
+ if(Math.random()<p.agg&&(i=has('alien'))>=0)return{i,t:aiTarget(p,'alien')};
+ if(!kt&&(i=has('radar'))>=0&&Math.random()<(p.style==='cautious'?.6:.25))return{i};
+ if(Math.random()<p.agg&&(i=has('thief'))>=0)return{i,t:aiTarget(p,'thief')};
+ if(p.style==='wildcard'&&(i=has('shuffle'))>=0&&Math.random()<.25)return{i};
+ return null;
+}
+async function aiTurn(p){
+ G.phase='ai';render();
+ await sleep(1100);
+ await drawFor(p);
+ if(G.over||p.out)return;
+ const m=aiPick(p);
+ if(m){await sleep(1000);await play(p,m.i,m.t?m.t.id:null)}
+ if(G.over)return;
+ await sleep(900);
+}
+
+function humanTurn(p){return new Promise((r,j)=>{pendTurn={r,j};G.phase='draw';render();if(AUTO)autoHuman(p)})}
+function finishHuman(){const t=pendTurn;pendTurn=null;G.phase='wait';render();t&&t.r()}
+async function guard(fn){try{await fn()}catch(e){if(e!==ABORT)throw e}}
+async function onDraw(){
+ const p=G.players[0];if(G.phase!=='draw')return;
+ G.phase='busy';render();
+ await drawFor(p);
+ if(G.over||p.out)return finishHuman();
+ G.phase='act';render();
+}
+async function onEnd(){if(G.phase!=='act')return;G.pend=null;finishHuman()}
+async function onCard(i){
+ const p=G.players[0];
+ if(G.phase!=='act'||!canPlay(p,p.hand[i]))return;
+ if(C[p.hand[i].t].t){G.pend=G.pend===i?null:i;render();return}
+ G.phase='busy';render();await play(p,i);G.phase='act';render();
+}
+async function onPod(id){
+ const p=G.players[0];if(G.phase!=='act'||G.pend==null)return;
+ const tg=G.players[id];if(!tg||tg.out||tg.human)return;
+ const i=G.pend;G.pend=null;G.phase='busy';render();
+ await play(p,i,id);
+ if(G.over)return finishHuman();
+ G.phase='act';render();
+}
+async function autoHuman(p){
+ await guard(async()=>{
+  await onDraw();if(!pendTurn)return;
+  p.agg=.6;p.style='wildcard';
+  const m=aiPick(p);if(m){G.phase='busy';await play(p,m.i,m.t?m.t.id:null);if(G.over)return finishHuman();G.phase='act'}
+  await onEnd();
+ });
+}
+
+function advance(){
+ let n=G.cur;do{n=(n+1)%4}while(G.players[n].out);
+ if(n<=G.cur)G.round++;
+ G.cur=n;G.acts=0;G.pend=null;
+}
+async function loop(){
+ try{
+  while(!G.over){
+   saved=JSON.parse(JSON.stringify(G));
+   const p=G.players[G.cur];
+   G.acts=0;
+   if(p.human)await humanTurn(p);else await aiTurn(p);
+   if(G.over)break;
+   const me=G.players[0];
+   if(me.out&&!me.seen){me.seen=1;const k=await ask('Out of oxygen',`<p>You finished in place ${me.place} of 4.</p>`,['Watch the finish','New game']);if(k===1)return newGame();if(!AUTO)SPEED=.35}
+   advance();
+  }
+  saved=null;render();
+  const ranked=G.players.slice().sort((a,b)=>a.place-b.place),win=ranked[0];
+  if(window.BG27_DONE)window.BG27_DONE(G);
+  if(!AUTO){const k=await ask(win.human?'You survived!':`${win.name} survives`,`<ol>${ranked.map(p=>`<li>${who(p)}${p.human?'':' ('+p.style+')'}</li>`).join('')}</ol><p>${G.round} rounds.</p>`,['New game','Close']);if(k===0)newGame()}
+ }catch(e){if(e!==ABORT)throw e}
+}
+
+function ask(title,body,btns){
+ if(AUTO)return Promise.resolve(0);
+ return new Promise((r,j)=>{
+  pendAsk={r,j};
+  $('#dlgt').textContent=title;$('#dlgb').innerHTML=body;
+  $('#dlgk').innerHTML=btns.map((b,i)=>`<button class="btn ${i?'':'hot'}" data-k="${i}">${b}</button>`).join('');
+  $('#ov').classList.add('show');$('#dlgk button').focus();
+ });
+}
+function closeDlg(){$('#ov').classList.remove('show')}
+$('#dlgk').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b||!pendAsk)return;const a=pendAsk;pendAsk=null;closeDlg();a.r(+b.dataset.k)});
+
+function face(c,i,p,extra=''){
+ const d=C[c.t],play=p&&G.phase==='act'&&canPlay(p,c),tag=i==null?'div':'button';
+ return `<${tag} class="card ${p&&!play?'dim':''} ${G&&G.pend===i&&i!=null?'sel':''}" style="--cc:${d.c}${c.t==='alien'?';--fg:#1d1a05':''}" ${i!=null?`data-i="${i}" data-id="${c.id}" aria-label="${d.n}: ${d.d}"`:''}><span class="ico">${ic(c.t)}</span><span class="cn">${d.n}</span><span class="cd">${d.d}</span>${extra}</${tag}>`;
+}
+function tanks(p){return `<div class="o2" aria-label="${p.o2} oxygen tanks">${[0,1,2].map(k=>`<i class="tank ${k<p.o2?'f':''}"></i>`).join('')}<b>${p.o2} O₂</b></div>`}
+function render(){
+ if(!G)return;
+ const me=G.players[0],cur=G.players[G.cur];
+ $('#opps').innerHTML=G.players.slice(1).map(p=>{
+  const tg=G.pend!=null&&!p.out&&G.phase==='act';
+  return `<button style="--pc:${p.col}" class="pod ${p===cur&&!G.over?'on':''} ${p.out?'out':''} ${tg?'tg':''}" data-p="${p.id}" ${tg?'':'tabindex="-1"'} aria-label="${p.name}">${av(p)}<div class="nm">${p.name} <small>${p.out?'out, place '+p.place:p.style}</small></div>${tanks(p)}<div class="tok"><span class="backs">${'<i></i>'.repeat(p.hand.length)}</span> ${p.hand.length} card${p.hand.length===1?'':'s'}</div></button>`;
+ }).join('');
+ $('#deck').innerHTML=`<div class="back"><b>BG27</b></div><span class="n">${G.deck.length} to draw</span>`;
+ const dt=G.disc[G.disc.length-1];
+ $('#disc').className='pile'+(dt?'':' empty');
+ $('#disc').innerHTML=(dt?face(dt):'')+`<span class="n">Discard</span>`;
+ const a=alive(),o2=a.reduce((s,p)=>s+p.o2,0);
+ $('#stat').textContent=`Round ${G.round}. ${a.length} astronauts left with ${o2} oxygen tanks between them.${G.rebuilt?' Draw pile rebuilt '+G.rebuilt+'×.':''}`;
+ let b='',sm='';
+ if(G.over){const w=G.players.find(p=>p.place===1);b=w.human?'You survived':`${w.name} survives`;sm='Start a new game from the top bar.'}
+ else if(cur.human){
+  b=G.phase==='draw'?'Your turn: draw a card':G.phase==='act'?(G.acts?'Action played':'Your turn: play one action'):'Resolving…';
+  sm=G.phase==='draw'?'Oxygen Leaks and Asteroids happen the moment you draw them.':G.phase==='act'?(G.pend!=null?'Pick an astronaut to target.':G.acts?'End your turn to pass.':'Play one card, or end your turn to save your hand.'):'';
+ }else{b=`${cur.name} is playing`;sm=`${cur.style} astronaut`}
+ $('#banner').innerHTML=`${b}<small>${sm}</small>`;
+ $('#log').innerHTML=G.log.slice(0,14).map(l=>`<li class="${l.bad?'bad':''}">${l.s}</li>`).join('');
+ $('#me').className=cur.human&&!G.over?'on':'';
+ $('#mehd').innerHTML=`${av(me)}<div><div class="nm">You${me.out?' <small>out, place '+me.place+'</small>':''}</div>${tanks(me)}</div><div id="ctl">`+
+  (G.pend!=null?'<button class="btn" id="cancel">Cancel</button>':'')+
+  `<button class="btn ${G.phase==='draw'?'hot':''}" id="drawb" ${cur.human&&G.phase==='draw'?'':'disabled'}>Draw</button><button class="btn ${G.phase==='act'?'hot':''}" id="endb" ${cur.human&&G.phase==='act'?'':'disabled'}>End turn</button></div>`;
+ const before={};if(!AUTO&&!CALM)for(const el of document.querySelectorAll('#hand [data-id]'))before[el.dataset.id]=el.getBoundingClientRect();
+ $('#hand').innerHTML=me.hand.map((c,i)=>face(c,i,me)).join('')||'<p style="margin:0;color:var(--mute)">No cards in hand.</p>';
+ for(const el of document.querySelectorAll('#hand [data-id]')){const bb=before[el.dataset.id];if(!bb)continue;const r=el.getBoundingClientRect(),dx=bb.left-r.left,dy=bb.top-r.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})}
+ $('#hint').textContent=me.out?'You are out of oxygen. Watch who survives.':'When you would lose a tank, you are asked whether to play a Shield.';
+}
+
+document.addEventListener('click',e=>{
+ if(!G)return;
+ const t=e.target;
+ if(t.closest('#newg'))return newGame();
+ if(t.closest('#drawb'))return guard(onDraw);
+ if(t.closest('#endb'))return guard(onEnd);
+ if(t.closest('#cancel')){G.pend=null;return render()}
+ const c=t.closest('#hand .card');if(c)return guard(()=>onCard(+c.dataset.i));
+ const p=t.closest('.pod');if(p)return guard(()=>onPod(+p.dataset.p));
+});
+$('#pace').value=String(PACE);if(!$('#pace').value)$('#pace').value='1';
+$('#pace').addEventListener('change',e=>{PACE=+e.target.value;try{localStorage.setItem('bg27pace',PACE)}catch(x){}});
+document.addEventListener('keydown',e=>{
+ if(!G||$('#ov').classList.contains('show')||e.target.closest('input,select'))return;
+ if(e.key==='d'&&G.phase==='draw')guard(onDraw);
+ if(e.key==='e'&&G.phase==='act')guard(onEnd);
+ if(e.key==='Escape'&&G.pend!=null){G.pend=null;render()}
+});
+
+$('#ref').innerHTML=Object.keys(C).map(k=>face({t:k},null,null,`<em>×${C[k].q}</em>`)).join('');
+
+window.claude?.hot?.snapshot?.(()=>saved?{G:saved}:{});
+function start(data){
+ if(data&&data.G&&data.G.o2v&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');loop()}else newGame();
+}
+window.BG27_NEW=newGame;
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
