@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BG27 Last Chance</title>
-<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Play as many cards as you like, then draw to end your turn; survive oxygen leaks and asteroids, block with shields, send alien attacks and invasions at rivals, boost past the draw or warp the deck with black holes and gravity until one astronaut still has oxygen. One-screen board with rivals on top, a live action panel in the middle and your hand of bright, minimalist coloured cards at the bottom, plus a menu with settings, night and day themes and an illustrated how-to-play guide. A take-that, last-one-standing card game similar to Exploding Kittens.">
+<meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Play as many cards as you like, then draw to end your turn; survive hidden oxygen leaks, block with shields, send alien attacks and invasions at rivals, boost past the draw or warp the deck with black holes and gravity until one astronaut still has oxygen. One-screen board with rivals on top, a live action panel in the middle and your hand of bright, minimalist coloured cards at the bottom, plus a menu with settings, night and day themes and an illustrated how-to-play guide. A take-that, last-one-standing card game similar to Exploding Kittens.">
 <meta name="theme-color" content="#07070d">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BG27">
@@ -261,18 +261,18 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
  </div>
  <div data-v="howto" hidden class="guide">
   <div class="bar"><button class="btn ib" data-go="main" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>How to play</h2></div>
-  <p>Four astronauts are trapped aboard a damaged spaceship. Each starts with <b>three oxygen tanks</b> and five safe cards. Lose all your tanks and you're out. <b>The last astronaut with oxygen wins.</b></p>
+  <p>Four astronauts are trapped aboard a damaged spaceship. Each starts with <b>one oxygen tank</b>, one Shield and four other safe cards. Every draw is a gamble: a hidden Oxygen Leak could be next. Lose all your tanks and you're out. <b>The last astronaut with oxygen wins.</b></p>
   <div class="steps">
    <div style="--sc:#0f9488"><b>1. Play cards</b><span>Play as many action cards as you like, or none.</span></div>
    <div style="--sc:#4f7dff"><b>2. Draw to end</b><span>Tap Draw or the deck. Drawing a card ends your turn.</span></div>
-   <div style="--sc:#e5384a"><b>3. Survive</b><span>Oxygen Leaks and Asteroids hit the moment they're drawn.</span></div>
+   <div style="--sc:#e5384a"><b>3. Survive</b><span>Every draw might be an Oxygen Leak. Keep a Shield.</span></div>
   </div>
   <h3>The board</h3>
   <figure><img src="img/board.jpg" alt="Game board: three rivals across the top, the action panel in the middle, your hand of cards at the bottom" loading="lazy"><figcaption><b>Rivals</b> sit across the top with their oxygen tanks, card count and their last move. <b>The middle panel</b> announces every move as it happens. <b>Your hand</b> is at the bottom: swipe sideways if you hold many cards.</figcaption></figure>
   <h3>Draw to end your turn</h3>
-  <figure><img src="img/threat.jpg" alt="An Oxygen Leak card revealed in the middle of the screen" loading="lazy"><figcaption>Drawing ends your turn, so play your cards first. Draw an <b>Oxygen Leak</b> or <b>Asteroid</b> and it is revealed full screen and takes effect at once.</figcaption></figure>
+  <figure><img src="img/threat.jpg" alt="An Oxygen Leak card revealed in the middle of the screen" loading="lazy"><figcaption>Drawing ends your turn, so play your cards first. Draw an <b>Oxygen Leak</b> and it is revealed full screen and takes effect at once. If you survive it, the Leak is hidden back in the draw pile at a random spot.</figcaption></figure>
   <h3>Block with a Shield</h3>
-  <figure><img src="img/shield.jpg" alt="A prompt asking whether to play a Shield or lose a tank" loading="lazy"><figcaption>Whenever you would lose a tank and hold a <b>Shield</b>, the game asks if you want to use it. Shields are never played on your own turn.</figcaption></figure>
+  <figure><img src="img/shield.jpg" alt="A prompt asking whether to play a Shield or lose a tank" loading="lazy"><figcaption>Hold a <b>Shield</b> and it saves you. On your last tank it’s played for you automatically; with spare tanks (from Oxygen Tank cards) the game asks first. A blocked Leak is hidden back in the draw pile.</figcaption></figure>
   <h3>Attack a rival</h3>
   <figure><img src="img/target.jpg" alt="An Alien Invasion card selected, with the rival panels glowing yellow to be picked" loading="lazy"><figcaption>Before you draw, tap <b>Alien Attack</b>, <b>Space Thief</b> or <b>Alien Invasion</b>, then tap the glowing rival you want to target. Tap Cancel to change your mind. You can keep playing cards until you draw.</figcaption></figure>
   <h3>Collect pairs and trios</h3>
@@ -285,16 +285,16 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
   <div class="rv" id="rivals"></div>
   <h3>The rules in full</h3>
   <ol>
-   <li>Four players, each starting with three oxygen tanks and five safe cards.</li>
+   <li>Four players, each starting with one oxygen tank, one Shield and four other safe cards.</li>
    <li>On your turn, play as many action cards as you like, or none.</li>
    <li>Collectible cards do nothing alone. Play a matching pair to take a random card from a rival, or a trio to take one of their oxygen tanks.</li>
    <li>Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).</li>
-   <li>If you draw an Oxygen Leak or Asteroid, it happens immediately.</li>
+   <li>If you draw an Oxygen Leak, you lose a tank unless you block it with a Shield. Then the Leak goes back into the draw pile at a random spot. If it knocks you out, it leaves the game.</li>
    <li>Play passes to the next player.</li>
    <li>Lose all your oxygen tanks and you're out.</li>
    <li>The last player remaining wins!</li>
   </ol>
-  <p>Shield cards can be played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one. The deck has 90 cards.</p>
+  <p>There is always one fewer Oxygen Leak in the draw pile than astronauts still breathing: three Leaks with four players, two once someone is out. Used Shields go to the discard pile. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one. There are 73 cards: 3 Oxygen Leaks, 7 Shields (one dealt to each astronaut, three in the draw pile) and 63 others.</p>
  </div>
 </div></div>
 
@@ -316,14 +316,13 @@ try{Object.assign(S,JSON.parse(localStorage.getItem('bg27s')||'{}'))}catch(e){}
 const MUL={slow:1.6,normal:1,fast:.5};
 let SPEED=AUTO?0:1;
 const C={
- leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:10,c:'#ff4d5e',when:'Happens when drawn',tip:'You can’t avoid drawing it, so keep a Shield in hand to survive it.'},
- tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:6,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
- shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:10,c:'#3b82f6',when:'Automatic prompt',tip:'Blocks a Leak, Asteroid or Alien Attack. You’re asked whether to use it when you would lose a tank.'},
- alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:6,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
- radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:5,c:'#8b5cf6',when:'Your turn',tip:'Shows the next three cards; the left one is drawn next. Play it before you draw, then Shuffle if trouble is on top.'},
- shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:5,c:'#14b8a6',when:'Your turn',tip:'Best after Radar shows a Leak or Asteroid coming up.'},
- thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:6,c:'#f97316',when:'Your turn, pick a rival',tip:'Rivals with big hands are more likely to be holding Shields.'},
- asteroid:{n:'Asteroid',k:'threat',d:'Everyone loses 1 oxygen tank, including you.',q:4,c:'#ec4899',when:'Happens when drawn',tip:'Hits whoever drew it first, then everyone else in turn order.'},
+ leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:3,c:'#ff4d5e',when:'Happens when drawn',tip:'There is always one fewer Leak in the draw pile than astronauts still breathing. Block it with a Shield and the Leak goes back into the draw pile at a random spot. If it knocks someone out, it leaves the game.'},
+ tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:3,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
+ shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:7,c:'#3b82f6',when:'Automatic',tip:'Everyone starts with one; three more are hidden in the draw pile. Blocks a Leak or an Alien Attack, then goes to the discard pile. It’s played for you when you’re down to your last tank.'},
+ alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:4,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Tap the card, then tap a rival. They can block it with a Shield.'},
+ radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:4,c:'#8b5cf6',when:'Your turn',tip:'Shows the next three cards; the left one is drawn next. Play it before you draw, then Shuffle if trouble is on top.'},
+ shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:4,c:'#14b8a6',when:'Your turn',tip:'Best after Radar shows a Leak coming up.'},
+ thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:4,c:'#f97316',when:'Your turn, pick a rival',tip:'Rivals with big hands are more likely to be holding Shields.'},
  rocket:{n:'Rocket Boost',k:'act',d:'End your turn without drawing a card.',q:4,c:'#06b6d4',when:'Your turn, ends it',tip:'Skip the draw entirely. Save it for when Radar shows trouble on top, or you\u2019re down to one tank.'},
  blackhole:{n:'Black Hole',k:'act',d:'Everyone passes a random card to the player on their left.',q:3,c:'#4338ca',when:'Your turn',tip:'\u201cLeft\u201d is the next astronaut in turn order. Cards are picked at random, so it can steal your Shield too.'},
  magnet:{n:'Space Magnet',k:'act',d:'Take a random card from the discard pile.',q:3,c:'#84cc16',fg:'#1a2e05',when:'Your turn',tip:'Pulls a random action card or Shield back into your hand. Threats in the discard pile are never picked.'},
@@ -354,7 +353,6 @@ const I={
  radar:'<path d="M19.07 4.93A10 10 0 0 0 6.99 3.34M4 6h.01M2.29 9.62A10 10 0 1 0 21.31 8.35M16.24 7.76A6 6 0 1 0 8.23 16.67M12 18h.01M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/>',
  shuffle:'<path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22M2 6h1.97a4 4 0 0 1 3.3 1.7l.43.6M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45"/>',
  thief:'<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
- asteroid:'<circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.94-15.98M13.6 2.1a10 10 0 0 0-9.94 15.98"/>',
  rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
  blackhole:'<circle cx="12" cy="12" r="2"/><path d="M12 6a6 6 0 1 1-6 6"/><path d="M12 2a10 10 0 1 1-10 10"/><path d="M12 9a3 3 0 0 0-3 3"/>',
  magnet:'<path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15M5 8l4 4M12 15l4 4"/>',
@@ -430,12 +428,13 @@ function newGame(){
  if(pendTurn){pendTurn.j(ABORT);pendTurn=null}
  if(pendNext){pendNext.j(ABORT);pendNext=null}
  closeDlg();setPaused(false);
- G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:5,combo:0,ev:null,hl:null};
- const safe=[];for(const k in C)if(C[k].k!=='threat')for(let i=0;i<C[k].q;i++)safe.push(k);
+ G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:6,combo:0,ev:null,hl:null};
+ const safe=[];for(const k in C)if(C[k].k!=='threat'&&k!=='shield')for(let i=0;i<C[k].q;i++)safe.push(k);
  shuffle(safe);
- G.players=PROF.map((p,id)=>({...p,id,o2:3,hand:safe.splice(0,5).map(card),out:0,place:0,know:{},last:{txt:'Waiting',k:0}}));
+ G.players=PROF.map((p,id)=>({...p,id,o2:1,hand:[card('shield'),...safe.splice(0,4).map(card)],out:0,place:0,know:{},last:{txt:'Waiting',k:0}}));
  G.deck=safe.map(card);
- for(const k in C)if(C[k].k==='threat')for(let i=0;i<C[k].q;i++)G.deck.push(card(k));
+ for(let i=0;i<C.shield.q-PROF.length;i++)G.deck.push(card('shield'));
+ for(let i=0;i<PROF.length-1;i++)G.deck.push(card('leak'));
  shuffle(G.deck);
  G.cur=rnd(4);
  log(`Hull alarms are sounding. ${who(G.players[G.cur])} ${G.cur?'goes':'go'} first.`);
@@ -462,19 +461,23 @@ async function drawFor(p){
  last(p,'Drew an '+d.n,c.t,1);
  ev({a:p.id,txt:`${who(p)} drew an ${d.n}!`,sub:d.d,t:c.t,bad:1});
  await flash(c,p);
- G.disc.push(c);render();
- if(c.t==='leak')await hurt(p,'Oxygen Leak');
- else{
-  const n=G.players.length;
-  for(let k=0;k<n&&!G.over;k++){const q=G.players[(p.id+k)%n];if(!q.out){await hurt(q,'Asteroid');if(!q.out)await sleep(400)}}
- }
+ render();
+ await hurt(p,'Oxygen Leak');
+ if(p.out||G.over){log('That Oxygen Leak leaves the game.');return}
+ G.deck.splice(rnd(G.deck.length+1),0,c);
+ for(const q of G.players)delete q.know[c.id];
+ log('The Oxygen Leak goes back into the draw pile at a random spot.');
+ ev({a:p.id,txt:'The Leak goes back into the draw pile',sub:`Hidden at a random spot. ${leaks()} Leak${leaks()===1?' is':'s are'} somewhere in ${G.deck.length} cards.`,t:'leak'});
+ await fly(face(c),{left:innerWidth/2,top:innerHeight/2,width:0,height:0},deckR(),{s0:1.2,s1:.7,ms:700});
+ render();await sleep(700);
 }
+const leaks=()=>G.deck.filter(x=>x.t==='leak').length+G.disc.filter(x=>x.t==='leak').length;
 
 async function hurt(p,cause,from,why){
  if(p.out||G.over)return false;
  const i=p.hand.findIndex(h=>h.t==='shield');
  if(i>=0){
-  const use=p.human?(await ask(cause+'!',`<p>${why?why+' ':from?from.name+' sends an Alien Attack at you. ':''}Play a Shield to keep your oxygen tank? You have ${p.hand.filter(h=>h.t==='shield').length}.</p>`,['Play Shield','Lose a tank']))===0:true;
+  const use=p.human&&p.o2>1?(await ask(cause+'!',`<p>${why?why+' ':from?from.name+' sends an Alien Attack at you. ':''}Play a Shield to keep your oxygen tank? You have ${p.hand.filter(h=>h.t==='shield').length}.</p>`,['Play Shield','Lose a tank']))===0:true;
   if(use){
    const s=p.hand.splice(i,1)[0];G.disc.push(s);
    log(`${who(p)} block${vs(p,'','s')} the ${cause} with a Shield.`);
@@ -500,6 +503,8 @@ function eliminate(p){
  p.out=1;p.o2=0;G.disc.push(...p.hand);p.hand=[];
  const a=alive();p.place=a.length+1;
  log(`${who(p)} ${vs(p,'are','is')} out of oxygen.`,1);
+ let extra=leaks()-(a.length-1);
+ while(extra-->0){const k=G.deck.findIndex(x=>x.t==='leak');if(k>=0)G.deck.splice(k,1);else{const j=G.disc.findIndex(x=>x.t==='leak');if(j<0)break;G.disc.splice(j,1)}}
  last(p,'Out of oxygen',null,1);
  if(a.length===1){a[0].place=1;G.over=1;log(`${who(a[0])} ${vs(a[0],'are','is')} the last astronaut breathing.`)}
  render();
@@ -833,7 +838,7 @@ document.addEventListener('keydown',e=>{
 
 window.claude?.hot?.snapshot?.(()=>saved?{G:saved}:{});
 function start(data){
- if(data&&data.G&&data.G.v===5&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
+ if(data&&data.G&&data.G.v===6&&!data.G.over){G=data.G;log('Game restored at the start of the turn.');render();loop();return}
  if(AUTO)return newGame();
  openMenu();
 }

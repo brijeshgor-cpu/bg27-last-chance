@@ -6,32 +6,31 @@ A fast survival card game you play in the browser: you against three AI astronau
 
 ## The story
 
-Four astronauts are trapped aboard a damaged spaceship. Each astronaut starts with three oxygen tanks. The last astronaut with oxygen wins.
+Four astronauts are trapped aboard a damaged spaceship. Each starts with one oxygen tank and one Shield. Every draw is a gamble: a hidden Oxygen Leak could be next. The last astronaut with oxygen wins.
 
 ## Rules
 
-1. Four players, each starting with three oxygen tanks and five safe cards.
+1. Four players, each starting with **one oxygen tank**, **one Shield** and four other safe cards.
 2. On your turn, play as many action cards as you like, or none.
 3. Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).
-4. If you draw an Oxygen Leak or Asteroid, it happens immediately.
-5. Play passes to the next player.
-6. Lose all your oxygen tanks and you're out.
+4. Draw an Oxygen Leak and you lose a tank unless you block it with a Shield. The used Shield goes to the discard pile and the Leak goes back into the draw pile at a random spot.
+5. Lose your last tank and you're out. The Leak that knocked you out leaves the game.
+6. There is always **one fewer Leak than astronauts left**: 3 Leaks with 4 players, 2 with 3, 1 with 2. (If someone is knocked out by an attack, a Leak is removed from the draw pile.)
 7. The last player remaining wins.
 
-Shield cards are played immediately to prevent losing an oxygen tank. Players cannot hold more than three oxygen tanks. When the draw pile runs out, the discards are shuffled into a new one.
+On your last tank a Shield is played for you automatically; with spare tanks you're asked. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one.
 
-## The deck (90 cards)
+## The deck (73 cards)
 
 | Card | Qty | Effect |
 |---|---|---|
-| Oxygen Leak | 10 | Lose 1 oxygen tank (when drawn). |
-| Asteroid | 4 | Everyone loses 1 oxygen tank, including you (when drawn). |
-| Shield | 10 | Block an oxygen leak or attack (asked automatically). |
-| Oxygen Tank | 6 | Gain 1 oxygen tank (max 3). |
-| Alien Attack | 6 | Choose someone to lose 1 oxygen tank. |
-| Radar | 5 | Look at the next 3 cards. |
-| Shuffle | 5 | Shuffle the draw pile. |
-| Space Thief | 6 | Steal a random card from another player. |
+| Oxygen Leak | 3 | Lose 1 oxygen tank (when drawn). Always one fewer than players left. |
+| Shield | 7 | One in each starting hand, three in the draw pile. Blocks a Leak or an attack. |
+| Oxygen Tank | 3 | Gain 1 oxygen tank (max 3). |
+| Alien Attack | 4 | Choose someone to lose 1 oxygen tank. |
+| Radar | 4 | Look at the next 3 cards. |
+| Shuffle | 4 | Shuffle the draw pile. |
+| Space Thief | 4 | Steal a random card from another player. |
 | Rocket Boost | 4 | End your turn without drawing a card. |
 | Black Hole | 3 | Everyone passes a random card to the next player in turn order. |
 | Space Magnet | 3 | Take a random action card or Shield from the discard pile. |
