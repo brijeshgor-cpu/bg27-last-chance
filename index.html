@@ -3,8 +3,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BG27 Last Chance</title>
 <meta name="claude:search" content="BG27 Last Chance: Lost in Space is a quick survival card game for one player against three computer astronauts aboard a damaged spaceship. Play as many cards as you like, then draw to end your turn; survive oxygen leaks and asteroids, block with shields, send alien attacks and invasions at rivals, boost past the draw or warp the deck with black holes and gravity until one astronaut still has oxygen. One-screen board with rivals on top, a live action panel in the middle and your hand of bright, minimalist coloured cards at the bottom, plus a menu with settings, night and day themes and an illustrated how-to-play guide. A take-that, last-one-standing card game similar to Exploding Kittens.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#07070d">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/sora-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/sora-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Sora';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/sora-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plus-jakarta-sans-latin-700-normal.woff2) format('woff2')}
+</style>
 <style>
 :root{color-scheme:dark;--bg:#07070d;--pan:#12121b;--pan2:#1c1c28;--line:#272736;--ink:#f3f3f7;--mute:#9d9db2;--o2:#4ade80;--red:#ff4d5e;--you:#4f7dff;--sh:0 10px 30px #0008;
  --sky:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 68% 9%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 86% 34%,#fff7 50%,transparent),radial-gradient(1px 1px at 32% 52%,#fff5 50%,transparent),radial-gradient(1px 1px at 52% 78%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 8% 72%,#fff5 50%,transparent),radial-gradient(1px 1px at 92% 88%,#fff6 50%,transparent),radial-gradient(60% 40% at 85% 0%,#4f7dff26,transparent),radial-gradient(50% 40% at 0% 100%,#ec48991c,transparent)}
@@ -230,6 +243,9 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
    <div class="seg" role="radiogroup" aria-label="Rival speed"><input type="radio" name="speed" id="sp-slow" value="slow"><label for="sp-slow">Slow</label><input type="radio" name="speed" id="sp-normal" value="normal"><label for="sp-normal">Normal</label><input type="radio" name="speed" id="sp-fast" value="fast"><label for="sp-fast">Fast</label></div></div>
   <div class="grp"><label class="sw" for="st-step"><div><b>Pause after each rival</b><small>Wait for you to tap Continue before the next astronaut plays.</small></div><input type="checkbox" id="st-step"></label></div>
   <div class="grp"><label class="sw" for="st-anim"><div><b>Card animations</b><small>Cards fly between the deck, hands and discard pile.</small></div><input type="checkbox" id="st-anim"></label></div>
+  <div class="grp"><h3>Play offline</h3><p id="offst">Open the game once with a connection and it keeps working with no signal. Install it to get a home-screen icon.</p>
+   <div class="stack"><button class="btn" id="instb" hidden>Install app</button></div>
+   <p id="insthint"><small>On iPhone or iPad: tap Share, then Add to Home Screen. On a computer: use the install icon in the address bar.</small></p></div>
  </div>
  <div data-v="howto" hidden class="guide">
   <div class="bar"><button class="btn ib" data-go="main" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>How to play</h2></div>
@@ -738,6 +754,18 @@ function start(data){
  openMenu();
 }
 window.BG27_NEW=newGame;
+/* offline: service worker + install */
+(function(){
+ const st=document.getElementById('offst'),ib=document.getElementById('instb');let dp=null;
+ const set=t=>{if(st)st.textContent=t};
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').then(r=>navigator.serviceWorker.ready).then(()=>set('Ready to play offline. The game is saved on this device and works with no connection.')).catch(()=>{});
+ }else set('Offline play works on the website version of the game, not inside this preview.');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(ib)ib.hidden=false});
+ ib&&ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;ib.hidden=true});
+ addEventListener('appinstalled',()=>{if(ib)ib.hidden=true;set('Installed. Open BG27 from your home screen or app list.')});
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){const h=document.getElementById('insthint');if(h)h.hidden=true}
+})();
 if(window.BG27_SHOT)window.__bg={get G(){return G},render,ev,last,flash,ask,face,openMenu,closeMenu,showView,setPaused,newGame,S,applyTheme};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

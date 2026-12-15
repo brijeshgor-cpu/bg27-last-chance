@@ -53,8 +53,30 @@ The menu (top-left button) has **Resume**, **New game**, an illustrated **How to
 - **Pause after each rival:** waits for you to tap Continue between AI turns.
 - **Card animations:** on or off.
 
+- **Play offline:** shows offline status and an *Install app* button where the browser supports it.
+
 Settings are saved in your browser.
 
 ## Hosting on GitHub Pages
 
-Settings → Pages → Deploy from a branch → `main` / root. The game is `index.html` plus the guide screenshots in `img/` (fonts load from Google Fonts).
+## Play offline
+
+The game is an installable web app (PWA). Open it once with a connection and a service worker saves everything on the device; after that it runs with no signal.
+
+- **Phone (iPhone/iPad):** Safari → Share → *Add to Home Screen*.
+- **Phone (Android) / desktop Chrome or Edge:** Menu → Settings → *Install app*, or the install icon in the address bar.
+
+Offline play needs the GitHub Pages (https) version; it doesn't work from a local `file://` copy or inside the Claude preview.
+
+## Hosting on GitHub Pages
+
+Settings → Pages → Deploy from a branch → `main` / root.
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole game |
+| `sw.js` | Offline cache. Bump `VERSION` when you change files |
+| `manifest.webmanifest` | App name, colours and icons for installing |
+| `fonts/` | Sora and Plus Jakarta Sans (SIL Open Font License), bundled so the game needs no network |
+| `icons/` | App icons |
+| `img/` | How-to-play screenshots |
