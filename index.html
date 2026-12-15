@@ -190,6 +190,11 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
 .ghost{position:fixed;left:0;top:0;z-index:24;pointer-events:none;will-change:transform,opacity}
 .ghost>*{width:100%!important;height:100%!important;min-height:0!important;margin:0}
 .ghost .card .cd{display:none}
+.ufo{position:fixed;left:0;top:0;width:132px;height:72px;z-index:70;pointer-events:none;filter:drop-shadow(0 10px 22px #facc1599)}
+.ufo svg{width:100%;height:100%;display:block}
+.beam{position:fixed;z-index:69;pointer-events:none;clip-path:polygon(36% 0,64% 0,100% 100%,0 100%);background:linear-gradient(#fde047e6,#a3e63566 70%,#a3e63500);transform-origin:50% 0;opacity:0}
+.abduct{animation:abduct .9s ease-in-out 2}
+@keyframes abduct{50%{transform:translateY(-10px) scale(1.06);filter:drop-shadow(0 0 14px #facc15)}}
 .float{position:fixed;z-index:26;pointer-events:none;font-family:Sora,sans-serif;font-weight:800;font-size:22px;padding:2px 12px;border-radius:99px;color:#fff;transform:translate(-50%,-50%);white-space:nowrap}
 
 @media(max-width:700px){
@@ -399,6 +404,29 @@ async function fly(html,fr,tr,o={}){
  try{await a.finished}catch(e){}
  g.remove();
 }
+const UFO_SVG='<svg viewBox="0 0 132 72" aria-hidden="true"><ellipse cx="66" cy="30" rx="24" ry="20" fill="#a5f3fc" opacity=".9"/><circle cx="66" cy="27" r="10" fill="#84cc16"/><ellipse cx="61.5" cy="26" rx="3" ry="4" fill="#111"/><ellipse cx="70.5" cy="26" rx="3" ry="4" fill="#111"/><path d="M60 16l-4-7M72 16l4-7" stroke="#84cc16" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="66" cy="44" rx="62" ry="15" fill="#eab308"/><ellipse cx="66" cy="40" rx="62" ry="10" fill="#facc15"/><g fill="#fef9c3"><circle cx="30" cy="46" r="4"/><circle cx="52" cy="50" r="4"/><circle cx="80" cy="50" r="4"/><circle cx="102" cy="46" r="4"/></g><ellipse cx="66" cy="57" rx="20" ry="5" fill="#a3e635"/></svg>';
+async function ufoAttack(p){
+ if(!animOn())return;
+ const t=rectOf(seat(p));if(!t||!t.width)return;
+ const W=132,H=72,k=SPEED*Math.min(Math.max(mul(),.7),1.3);
+ const tx=Math.min(Math.max(t.left+t.width/2-W/2,8),innerWidth-W-8),ty=Math.max(6,t.top-H-30);
+ const u=document.createElement('div');u.className='ufo';u.innerHTML=UFO_SVG;
+ const bw=Math.max(t.width*1.5,96),bTop=ty+H-10,bH=t.top+t.height-bTop+6;
+ const beam=document.createElement('div');beam.className='beam';
+ Object.assign(beam.style,{left:(t.left+t.width/2-bw/2)+'px',top:bTop+'px',width:bw+'px',height:Math.max(bH,30)+'px'});
+ document.body.append(beam,u);
+ const fromLeft=tx>innerWidth/2,x0=fromLeft?-W-40:innerWidth+40,x2=fromLeft?innerWidth+40:-W-40;
+ try{
+  await u.animate([{transform:`translate(${x0}px,${-H-30}px) rotate(${fromLeft?-14:14}deg)`},{transform:`translate(${(x0+tx)/2}px,${ty+40}px) rotate(${fromLeft?-6:6}deg)`,offset:.6},{transform:`translate(${tx}px,${ty}px) rotate(0deg)`}],{duration:900*k,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}).finished;
+  const hov=u.animate([{transform:`translate(${tx}px,${ty}px)`},{transform:`translate(${tx}px,${ty-6}px) rotate(2deg)`},{transform:`translate(${tx}px,${ty}px)`}],{duration:500*k,iterations:3,fill:'forwards'});
+  const av=seat(p);if(av){av.classList.remove('abduct');void av.offsetWidth;av.classList.add('abduct')}
+  beam.animate([{opacity:0,transform:'scaleY(0)'},{opacity:1,transform:'scaleY(1)',offset:.2},{opacity:.7,offset:.45},{opacity:1,offset:.7},{opacity:.8,transform:'scaleY(1)',offset:.85},{opacity:0,transform:'scaleY(.2)'}],{duration:1500*k,fill:'forwards'});
+  setTimeout(()=>shake(p),500*k);
+  await hov.finished;
+  await u.animate([{transform:`translate(${tx}px,${ty}px) rotate(0deg)`},{transform:`translate(${x2}px,${-H-60}px) rotate(${fromLeft?16:-16}deg)`}],{duration:650*k,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'}).finished;
+ }catch(e){}
+ finally{u.remove();beam.remove();if(seat(p))seat(p).classList.remove('abduct')}
+}
 function floatTx(p,txt,col){
  if(AUTO)return;
  const r=rectOf(seat(p));if(!r)return;
@@ -464,6 +492,7 @@ async function drawFor(p){
  ev({a:p.id,txt:`${who(p)} drew an ${d.n}!`,sub:d.d,t:c.t,bad:1});
  await flash(c,p);
  render();
+ if(c.t==='alien')await ufoAttack(p);
  await hurt(p,d.n);
  if(p.out||G.over){log(`That ${d.n} leaves the game.`);return}
  G.deck.splice(rnd(G.deck.length+1),0,c);
@@ -859,7 +888,7 @@ window.BG27_NEW=newGame;
  addEventListener('appinstalled',()=>{if(ib)ib.hidden=true;set('Installed. Open BG27 from your home screen or app list.')});
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){const h=document.getElementById('insthint');if(h)h.hidden=true}
 })();
-if(window.BG27_SHOT)window.__bg={get G(){return G},render,ev,last,flash,ask,face,openMenu,closeMenu,showView,setPaused,newGame,S,applyTheme};
+if(window.BG27_SHOT)window.__bg={ufoAttack,get G(){return G},render,ev,last,flash,ask,face,openMenu,closeMenu,showView,setPaused,newGame,S,applyTheme};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
