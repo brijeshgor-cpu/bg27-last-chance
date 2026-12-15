@@ -294,7 +294,7 @@ button.back.can{cursor:pointer;animation:nudge 1.2s infinite}
    <li>Lose all your oxygen tanks and you're out.</li>
    <li>The last player remaining wins!</li>
   </ol>
-  <p>There is always one fewer Oxygen Leak in the draw pile than astronauts still breathing: three Leaks with four players, two once someone is out. Used Shields go to the discard pile. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one. There are 68 cards: 3 Oxygen Leaks, 3 Alien Attacks, 7 Shields (one dealt to each astronaut, three in the draw pile) and 55 others.</p>
+  <p>There is always one fewer Oxygen Leak in the draw pile, and one fewer Alien Attack in the game, than astronauts still breathing: three of each with four players, two once someone is out. Used Shields go to the discard pile. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one. There are 68 cards: 3 Oxygen Leaks, 3 Alien Attacks, 7 Shields (one dealt to each astronaut, three in the draw pile) and 55 others.</p>
  </div>
 </div></div>
 
@@ -319,7 +319,7 @@ const C={
  leak:{n:'Oxygen Leak',k:'threat',d:'Lose 1 oxygen tank.',q:3,c:'#ff4d5e',when:'Happens when drawn',tip:'There is always one fewer Leak in the draw pile than astronauts still breathing. Block it with a Shield and the Leak goes back into the draw pile at a random spot. If it knocks someone out, it leaves the game.'},
  tank:{n:'Oxygen Tank',k:'act',d:'Gain 1 oxygen tank.',q:3,c:'#22c55e',when:'Your turn',tip:'Refills one tank. You can’t hold more than three, so it can’t be played at full oxygen.'},
  shield:{n:'Shield',k:'react',d:'Block an oxygen leak or attack.',q:7,c:'#3b82f6',when:'Automatic',tip:'Everyone starts with one; three more are hidden in the draw pile. Blocks a Leak or an Alien Attack, then goes to the discard pile. It’s played for you when you’re down to your last tank.'},
- alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:3,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'Never in a starting hand: all three are hidden in the draw pile. Tap the card, then tap a rival. They can block it with a Shield.'},
+ alien:{n:'Alien Attack',k:'act',t:1,d:'Choose someone to lose 1 oxygen tank.',q:3,c:'#facc15',fg:'#1d1a05',when:'Your turn, pick a rival',tip:'There’s always one fewer Alien Attack than astronauts left, so one leaves the game whenever someone is knocked out. Never in a starting hand: all three are hidden in the draw pile. Tap the card, then tap a rival. They can block it with a Shield.'},
  radar:{n:'Radar',k:'act',d:'Look at the next 3 cards.',q:4,c:'#8b5cf6',when:'Your turn',tip:'Shows the next three cards; the left one is drawn next. Play it before you draw, then Shuffle if trouble is on top.'},
  shuffle:{n:'Shuffle',k:'act',d:'Shuffle the draw pile.',q:4,c:'#14b8a6',when:'Your turn',tip:'Best after Radar shows a Leak coming up.'},
  thief:{n:'Space Thief',k:'act',t:1,d:'Steal a random card from another player.',q:4,c:'#f97316',when:'Your turn, pick a rival',tip:'Rivals with big hands are more likely to be holding Shields.'},
@@ -428,7 +428,7 @@ function newGame(){
  if(pendTurn){pendTurn.j(ABORT);pendTurn=null}
  if(pendNext){pendNext.j(ABORT);pendNext=null}
  closeDlg();setPaused(false);
- G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:6,combo:0,ev:null,hl:null};
+ G={u:0,players:[],deck:[],disc:[],cur:0,acts:0,phase:'wait',log:[],round:1,over:0,pend:null,rebuilt:0,v:6,combo:0,alienDebt:0,ev:null,hl:null};
  const DECK_ONLY=['shield','alien'];
  const safe=[];for(const k in C)if(C[k].k!=='threat'&&!DECK_ONLY.includes(k))for(let i=0;i<C[k].q;i++)safe.push(k);
  shuffle(safe);
@@ -507,6 +507,12 @@ function eliminate(p){
  log(`${who(p)} ${vs(p,'are','is')} out of oxygen.`,1);
  let extra=leaks()-(a.length-1);
  while(extra-->0){const k=G.deck.findIndex(x=>x.t==='leak');if(k>=0)G.deck.splice(k,1);else{const j=G.disc.findIndex(x=>x.t==='leak');if(j<0)break;G.disc.splice(j,1)}}
+ // Alien Attacks also stay at one fewer than astronauts left
+ const isA=x=>x.t==='alien',aTot=G.deck.filter(isA).length+G.disc.filter(isA).length+a.reduce((n,q)=>n+q.hand.filter(isA).length,0);
+ let ax=aTot-(G.alienDebt||0)-(a.length-1),gone=0;
+ while(ax>0){const k=G.deck.findIndex(isA);if(k>=0)G.deck.splice(k,1);else{const j=G.disc.findIndex(isA);if(j<0)break;G.disc.splice(j,1)}ax--;gone++}
+ if(ax>0)G.alienDebt=(G.alienDebt||0)+ax;
+ if(gone||ax>0)log(`${gone+Math.max(ax,0)} Alien Attack${gone+Math.max(ax,0)>1?'s leave':' leaves'} the game${ax>0?' (the next one played is removed)':''}.`);
  last(p,'Out of oxygen',null,1);
  if(a.length===1){a[0].place=1;G.over=1;log(`${who(a[0])} ${vs(a[0],'are','is')} the last astronaut breathing.`)}
  render();
@@ -529,7 +535,7 @@ async function play(p,i,tid){
  G.hl=tg?tg.id:null;
  ev({a:p.id,txt:`${who(p)} play${vs(p,'','s')} ${d.n}${tg?' on '+vs(tg,'you',tg.name):''}`,sub:d.d,t:c.t,bad:tg&&tg.human});
  await fly(face(c),src,tg?rectOf(seat(tg)):discR(),{s0:p.human?1:.45,s1:tg?.6:1,ms:p.human?650:900});
- G.disc.push(c);render();
+ if(c.t==='alien'&&G.alienDebt>0){G.alienDebt--;log('That Alien Attack leaves the game after this attack.')}else G.disc.push(c);render();
  await sleep(p.human?400:1200);
  G.hl=null;
  switch(c.t){

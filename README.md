@@ -15,7 +15,7 @@ Four astronauts are trapped aboard a damaged spaceship. Each starts with one oxy
 3. Then draw one card. Drawing ends your turn (Rocket Boost and Alien Invasion end it without drawing).
 4. Draw an Oxygen Leak and you lose a tank unless you block it with a Shield. The used Shield goes to the discard pile and the Leak goes back into the draw pile at a random spot.
 5. Lose your last tank and you're out. The Leak that knocked you out leaves the game.
-6. There is always **one fewer Leak than astronauts left**: 3 Leaks with 4 players, 2 with 3, 1 with 2. (If someone is knocked out by an attack, a Leak is removed from the draw pile.)
+6. There is always **one fewer Leak and one fewer Alien Attack than astronauts left**: 3 of each with 4 players, 2 with 3, 1 with 2. When someone is knocked out, one Alien Attack leaves the game (from the draw pile first, then the discard pile; if all are in hands, the next one played is removed after it resolves). If someone is knocked out by an attack, a Leak is removed from the draw pile too.
 7. The last player remaining wins.
 
 On your last tank a Shield is played for you automatically; with spare tanks you're asked. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one.
@@ -27,7 +27,7 @@ On your last tank a Shield is played for you automatically; with spare tanks you
 | Oxygen Leak | 3 | Lose 1 oxygen tank (when drawn). Always one fewer than players left. |
 | Shield | 7 | One in each starting hand, three in the draw pile. Blocks a Leak or an attack. |
 | Oxygen Tank | 3 | Gain 1 oxygen tank (max 3). |
-| Alien Attack | 3 | Choose someone to lose 1 oxygen tank. Never dealt: all three start shuffled into the draw pile. |
+| Alien Attack | 3 | Choose someone to lose 1 oxygen tank. Never dealt: all three start shuffled into the draw pile. Always one fewer than players left. |
 | Radar | 4 | Look at the next 3 cards. |
 | Shuffle | 4 | Shuffle the draw pile. |
 | Space Thief | 4 | Steal a random card from another player. |
