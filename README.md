@@ -20,14 +20,14 @@ Four astronauts are trapped aboard a damaged spaceship. Each starts with one oxy
 
 On your last tank a Shield is played for you automatically; with spare tanks you're asked. Oxygen Tank cards add tanks, up to three. When the draw pile runs out, the discard pile is shuffled into a new one.
 
-## The deck (69 cards)
+## The deck (68 cards)
 
 | Card | Qty | Effect |
 |---|---|---|
 | Oxygen Leak | 3 | Lose 1 oxygen tank (when drawn). Always one fewer than players left. |
 | Shield | 7 | One in each starting hand, three in the draw pile. Blocks a Leak or an attack. |
 | Oxygen Tank | 3 | Gain 1 oxygen tank (max 3). |
-| Alien Attack | 4 | Choose someone to lose 1 oxygen tank. Never dealt: all four start hidden in the draw pile. |
+| Alien Attack | 3 | Choose someone to lose 1 oxygen tank. Never dealt: all three start shuffled into the draw pile. |
 | Radar | 4 | Look at the next 3 cards. |
 | Shuffle | 4 | Shuffle the draw pile. |
 | Space Thief | 4 | Steal a random card from another player. |
