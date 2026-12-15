@@ -1,5 +1,5 @@
 /* BG27 Last Chance offline cache. Bump VERSION when files change. */
-const VERSION = 'bg27-v10';
+const VERSION = 'bg27-v11';
 const FILES = [
   './',
   'index.html',
