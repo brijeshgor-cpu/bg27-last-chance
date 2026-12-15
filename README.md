@@ -78,5 +78,5 @@ Settings → Pages → Deploy from a branch → `main` / root.
 | `sw.js` | Offline cache. Bump `VERSION` when you change files |
 | `manifest.webmanifest` | App name, colours and icons for installing |
 | `fonts/` | Sora and Plus Jakarta Sans (SIL Open Font License), bundled so the game needs no network |
-| `icons/` | App icons |
+| `icons/` | App icons (`icon-1024.png` is the full-size artwork) |
 | `img/` | How-to-play screenshots |
