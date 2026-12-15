@@ -47,6 +47,12 @@ The six collectible designs do nothing on their own. On your turn, before you dr
 
 Matching cards group together in your hand and show a **Pair** or **Trio** badge.
 
+## Fair play
+
+Nothing is scripted. Every shuffle (the starting deck, the Shuffle card, the discard pile reshuffle) and every random pick (starting hands, who goes first, where a survived threat is hidden, stolen cards) uses the browser's cryptographic random generator.
+
+The AI astronauts only use what a human player could know: their own hand, everyone's oxygen and card counts, and cards they've seen with their own Radar. They never look at your hand or the draw pile, and a Shuffle wipes their Radar memory. Ties between targets are broken at random, with no bias towards you.
+
 ## AI opponents
 
 - **Vex** (aggressive) attacks the astronaut with the most oxygen.

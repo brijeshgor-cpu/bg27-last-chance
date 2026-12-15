@@ -382,7 +382,10 @@ const mul=()=>MUL[S.speed]||1;
 const waitPause=async()=>{while(PAUSED)await new Promise(r=>resumeQ.push(r))};
 const sleep=ms=>{const g=G;return new Promise((r,j)=>setTimeout(async()=>{await waitPause();G===g?r():j(ABORT)},ms*SPEED*mul()))};
 function setPaused(v){PAUSED=v;if(!v)resumeQ.splice(0).forEach(f=>f())}
-const rnd=n=>Math.random()*n|0;
+// Fair randomness from the browser's cryptographic generator (falls back to Math.random)
+const rand=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296}catch(e){return Math.random()}};
+const rnd=n=>Math.floor(rand()*n);
+const forget=()=>{for(const q of G.players)q.know={}};
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const card=t=>({id:++G.u,t});
 const alive=()=>G.players.filter(p=>!p.out);
@@ -473,7 +476,7 @@ function newGame(){
 }
 function log(s,bad){G.log.unshift({s,bad,r:G.round});G.log.length=Math.min(G.log.length,120)}
 function topCard(){
- if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[];G.rebuilt++;log('The draw pile ran out. Discards are shuffled into a new one.',1)}
+ if(!G.deck.length){G.deck=shuffle(G.disc);G.disc=[];forget();G.rebuilt++;log('The draw pile ran out. Discards are shuffled into a new one.',1)}
  return G.deck.pop();
 }
 
@@ -573,7 +576,7 @@ async function play(p,i,tid){
    if(p.human)await ask('Radar: next three cards',`<p>${t3.length?'The left card is drawn next.':'The draw pile is empty.'}</p><div class="row">${t3.map(x=>face(x)).join('')}</div>`,['Got it']);
    else t3.forEach(x=>p.know[x.id]=x.t);
    break}
-  case 'shuffle':shuffle(G.deck);log('The draw pile is shuffled.');break;
+  case 'shuffle':shuffle(G.deck);forget();log('The draw pile is shuffled.');break;
   case 'rocket':G.endTurn=1;log(`${who(p)} fire${vs(p,'','s')} a Rocket Boost and skip${vs(p,'','s')} the draw.`);last(p,'Rocket Boost: skipped the draw','rocket');floatTx(p,'Boost!','#06b6d4');break;
   case 'gravity':{if(G.deck.length>1){const n=G.deck.length-1;[G.deck[0],G.deck[n]]=[G.deck[n],G.deck[0]]}log('Gravity swaps the top and bottom cards of the draw pile.');break}
   case 'magnet':{
@@ -641,10 +644,10 @@ const playM=(p,m)=>m.set?playSet(p,m.set,m.k,m.t.id):play(p,m.i,m.t?m.t.id:null)
 function rivalsOf(p){return alive().filter(x=>x!==p)}
 function aiTarget(p,why){
  const r=rivalsOf(p);
- if(why==='thief')return r.slice().sort((a,b)=>b.hand.length-a.hand.length)[0];
+ if(why==='thief')return shuffle(r.slice()).sort((a,b)=>b.hand.length-a.hand.length)[0];
  const weak=r.filter(x=>x.o2===1&&!x.hand.length);
  if(weak.length)return weak[0];
- if(p.style==='aggressive'||p.style==='cautious')return r.slice().sort((a,b)=>b.o2-a.o2||b.human-a.human)[0];
+ if(p.style==='aggressive'||p.style==='cautious')return shuffle(r.slice()).sort((a,b)=>b.o2-a.o2)[0];
  return r[rnd(r.length)];
 }
 function aiPick(p,n=0){
@@ -659,17 +662,17 @@ function aiPick(p,n=0){
  if(bad&&(i=has('gravity'))>=0)return{i};
  if(bad&&(i=has('shuffle'))>=0)return{i};
  if(bad&&(i=has('rocket'))>=0)return{i};
- if(p.o2===1&&!p.hand.some(c=>c.t==='shield')&&(i=has('rocket'))>=0&&Math.random()<.6)return{i};
- if(!p.hand.some(c=>c.t==='shield')&&G.disc.some(c=>c.t==='shield')&&(i=has('magnet'))>=0&&Math.random()<.6)return{i};
- if(p.hand.length<=2&&(i=has('blackhole'))>=0&&Math.random()<.4*f)return{i};
- if(trio&&Math.random()<(.55+p.agg*.4)*Math.max(f,.6))return{set:trio,k:3,t:aiTarget(p,'alien')};
- if(!kt&&(i=has('radar'))>=0&&Math.random()<(p.style==='cautious'?.6:.25))return{i};
- if(Math.random()<p.agg*f&&(i=has('thief'))>=0)return{i,t:aiTarget(p,'thief')};
- if(pair&&Math.random()<p.agg*f*(p.style==='cautious'?.5:.9)*.5)return{set:pair,k:2,t:aiTarget(p,'thief')};
- if(p.style==='wildcard'&&(i=has('shuffle'))>=0&&Math.random()<.25*f)return{i};
- if((i=has('magnet'))>=0&&Math.random()<.2*f)return{i};
- if(p.style==='wildcard'&&(i=has('blackhole'))>=0&&Math.random()<.2*f)return{i};
- if(Math.random()<p.agg*f*.4&&(i=has('invasion'))>=0)return{i,t:aiTarget(p,'alien')};
+ if(p.o2===1&&!p.hand.some(c=>c.t==='shield')&&(i=has('rocket'))>=0&&rand()<.6)return{i};
+ if(!p.hand.some(c=>c.t==='shield')&&(i=has('magnet'))>=0&&rand()<.35)return{i};
+ if(p.hand.length<=2&&(i=has('blackhole'))>=0&&rand()<.4*f)return{i};
+ if(trio&&rand()<(.55+p.agg*.4)*Math.max(f,.6))return{set:trio,k:3,t:aiTarget(p,'alien')};
+ if(!kt&&(i=has('radar'))>=0&&rand()<(p.style==='cautious'?.6:.25))return{i};
+ if(rand()<p.agg*f&&(i=has('thief'))>=0)return{i,t:aiTarget(p,'thief')};
+ if(pair&&rand()<p.agg*f*(p.style==='cautious'?.5:.9)*.5)return{set:pair,k:2,t:aiTarget(p,'thief')};
+ if(p.style==='wildcard'&&(i=has('shuffle'))>=0&&rand()<.25*f)return{i};
+ if((i=has('magnet'))>=0&&rand()<.2*f)return{i};
+ if(p.style==='wildcard'&&(i=has('blackhole'))>=0&&rand()<.2*f)return{i};
+ if(rand()<p.agg*f*.4&&(i=has('invasion'))>=0)return{i,t:aiTarget(p,'alien')};
  return null;
 }
 async function aiTurn(p){
@@ -888,7 +891,7 @@ window.BG27_NEW=newGame;
  addEventListener('appinstalled',()=>{if(ib)ib.hidden=true;set('Installed. Open BG27 from your home screen or app list.')});
  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){const h=document.getElementById('insthint');if(h)h.hidden=true}
 })();
-if(window.BG27_SHOT)window.__bg={ufoAttack,get G(){return G},render,ev,last,flash,ask,face,openMenu,closeMenu,showView,setPaused,newGame,S,applyTheme};
+if(window.BG27_SHOT)window.__bg={ufoAttack,aiPick,get G(){return G},render,ev,last,flash,ask,face,openMenu,closeMenu,showView,setPaused,newGame,S,applyTheme};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
